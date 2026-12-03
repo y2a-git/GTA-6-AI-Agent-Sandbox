@@ -11,6 +11,14 @@ connected = False
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".js": "application/javascript; charset=utf-8",
+        ".mjs": "application/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8",
+        ".html": "text/html; charset=utf-8",
+    }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=BASE_DIR, **kwargs)
 
@@ -28,7 +36,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
             try:
                 with open(index_path, "r", encoding="utf-8") as index_file:
                     html = index_file.read()
-                marker = "<script src=\"/neon-coast.js\"></script>"
+                marker = '<script src="/neon-coast.js"></script>'
                 if marker not in html:
                     html = html.replace("</head>", marker + "\n</head>", 1)
                 self.send_response(200)
