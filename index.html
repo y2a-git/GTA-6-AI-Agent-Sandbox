@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090b14">
-  <meta name="description" content="Vice City 3D - Enhanced Edition with realistic Vice City human faces and world interactions.">
-  <title>Vice City 3D — Enhanced Edition</title>
+  <meta name="description" content="Neon Coast — Next-Gen Open-World Sandbox with anatomical 3D human faces, SSS skin shading, dynamic weather, and street hustles.">
+  <title>Neon Coast — Next-Gen Edition</title>
   <style>
     :root{color-scheme:dark;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#080a12;color:#f5f2f4}
     *{box-sizing:border-box}
     html,body{width:100%;height:100%;margin:0;overflow:hidden}
     body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 32%,#351b32 0,#11101a 52%,#070910 100%)}
-    #boot{width:min(440px,calc(100vw - 40px));padding:26px 28px;border:1px solid #ffffff24;border-radius:18px;background:linear-gradient(145deg,#171520ed,#0c1019f2);box-shadow:0 24px 90px #0009;text-align:center}
+    #boot{width:min(460px,calc(100vw - 40px));padding:26px 28px;border:1px solid #ffffff24;border-radius:18px;background:linear-gradient(145deg,#171520ed,#0c1019f2);box-shadow:0 24px 90px #0009;text-align:center}
     #boot h1{margin:0 0 8px;font-size:clamp(26px,7vw,42px);line-height:1;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(100deg,#49e9ef,#f879ae 70%,#ffc879);color:transparent;-webkit-background-clip:text;background-clip:text}
     #boot p{margin:12px 0;color:#d4d0dc}
     #boot small{color:#9995a4}
@@ -24,27 +24,26 @@
 </head>
 <body>
   <main id="boot" role="status" aria-live="polite">
-    <h1>Vice City</h1>
-    <p>Sculpting realistic characters and loading Vice City interactions…</p>
-    <small>Realistic Human Faces · Vice City Street Interactions · Responsive HUD</small>
+    <h1>Neon Coast</h1>
+    <p>Building next-gen PBR faces, subsurface skin shaders, and coastal atmosphere…</p>
+    <small>3D Eyes &amp; Eyelids · Normal-Mapped Skin · Dynamic Weather · Street Hustles</small>
     <div class="pulse" aria-hidden="true"></div>
     <div id="error" role="alert"></div>
   </main>
   <script>
     'use strict';
-    // Pin the original game revision; the wrapper must never fetch itself.
     const sourceURL='https://raw.githubusercontent.com/y2a-git/GTA-6-AI-Agent-Sandbox/98c5676f7acdd2324aa0f0f66cb95eb598015957/index.html';
 
     const polish=String.raw`
-/* Vice City: cinematic HUD, restrained filmic framing, and human interaction overlays. */
+/* Neon Coast Next-Gen HUD, Heat Bar, Hustle Tracker & Face Inspector Overlay */
 :root{--vc-cyan:#8de4e4;--vc-pink:#ed9bb7;--vc-gold:#e9cf9c;--vc-line:#ffffff24}
 html,body{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.012em}
-canvas.main{filter:saturate(.94) contrast(1.04) brightness(1.01)}
-body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 48%,rgba(5,6,12,.25) 100%),linear-gradient(180deg,rgba(5,7,14,.11),transparent 16%,transparent 82%,rgba(5,7,14,.15));box-shadow:inset 0 0 10vmin #03040a40}
+canvas.main{filter:saturate(.98) contrast(1.05) brightness(1.02)}
+body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(5,6,12,.28) 100%),linear-gradient(180deg,rgba(5,7,14,.12),transparent 18%,transparent 82%,rgba(5,7,14,.16));box-shadow:inset 0 0 10vmin #03040a40}
 #hud-layer{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .box,#tele-pill{border:1px solid var(--vc-line);border-radius:12px;background:linear-gradient(145deg,rgba(18,20,28,.84),rgba(8,10,16,.76));backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filter:blur(12px) saturate(115%);box-shadow:0 10px 32px #0006,inset 0 1px #ffffff0a}
-#gta-hud{width:min(350px,calc(100vw - 32px));padding:13px 16px 14px;border:1px solid #ed9bb744;border-top:2px solid #ed9bb799;text-shadow:0 1px 10px #0009}
-#gta-hud:before{content:"VICE CITY  /  FIELD REPORT";display:block;margin:0 0 6px;color:#c7c1cc;font-size:9px;font-weight:800;letter-spacing:.2em;opacity:.86}
+#gta-hud{width:min(355px,calc(100vw - 32px));padding:13px 16px 14px;border:1px solid #ed9bb744;border-top:2px solid #ed9bb799;text-shadow:0 1px 10px #0009}
+#gta-hud:before{content:"NEON COAST  /  LIVE TELEMETRY";display:block;margin:0 0 6px;color:#c7c1cc;font-size:9px;font-weight:800;letter-spacing:.2em;opacity:.86}
 #w{font-size:19px;letter-spacing:5px;color:var(--vc-gold)}
 #ms{font-size:29px;letter-spacing:.035em;color:#a6e9b0;transition:transform .2s,color .2s}
 .hud-row{font-size:11px;color:#d2ced6}
@@ -57,27 +56,38 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
 #mm{filter:saturate(.88) contrast(1.08)}
 #north-badge{top:-9px;padding:2px 6px;border-radius:5px;background:#121722;border-color:var(--vc-gold);color:var(--vc-gold);letter-spacing:.08em}
 #tele-pill{padding:9px 12px;color:#dedbe2;font-size:10px}#tele-pill b{color:var(--vc-cyan)}
-#help{max-width:min(360px,calc(100vw - 32px));padding:10px 13px;color:#d7d2dc;font-size:10px;border-color:#ffffff26}#help b{color:#9ce3e5}
+#help{max-width:min(365px,calc(100vw - 32px));padding:10px 13px;color:#d7d2dc;font-size:10px;border-color:#ffffff26}#help b{color:#9ce3e5}
 #msg{top:17%;padding:8px 18px;border:1px solid #ffffff30;border-radius:10px;background:linear-gradient(90deg,#10121bd9,#19121dd9);font-family:Impact,"Arial Narrow",sans-serif;letter-spacing:.12em;box-shadow:0 12px 36px #0007}
 #menu{padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 28%,rgba(112,49,82,.48),rgba(14,14,23,.91) 54%,rgba(5,7,12,.97));backdrop-filter:blur(4px)}
-#menu:before{content:"VICE CITY · FLORIDA, USA";display:block;margin-bottom:12px;color:#d8c6ce;font-size:9px;font-weight:800;letter-spacing:.24em;text-align:center}
+#menu:before{content:"NEON COAST · LEONIDA KEYS";display:block;margin-bottom:12px;color:#d8c6ce;font-size:9px;font-weight:800;letter-spacing:.24em;text-align:center}
 #menu h2{font-family:Impact,"Arial Narrow",sans-serif;font-weight:500;letter-spacing:.13em;text-shadow:0 4px 38px #ff5ba64a}
-#menu p{max-width:520px;color:#d5d0dc;line-height:1.65}
+#menu p{max-width:540px;color:#d5d0dc;line-height:1.65}
 #go{border-radius:999px;padding:13px 42px;box-shadow:0 7px 28px #ed6f9b36;transition:transform .18s,filter .18s}
 #go:hover{filter:brightness(1.12);transform:translateY(-2px)}#go:focus-visible{outline:2px solid #fff;outline-offset:4px}
-#menu table{width:min(520px,100%);border-collapse:separate;border-spacing:0;font-size:11px;text-align:left}#menu td{padding:6px 10px;border-bottom:1px solid #ffffff16}#menu td:first-child{width:38%;color:#9be2e4;text-align:right;font-size:10px;letter-spacing:.035em}#menu tr:first-child td{border-top:1px solid #ffffff16}
+#menu table{width:min(540px,100%);border-collapse:separate;border-spacing:0;font-size:11px;text-align:left}#menu td{padding:6px 10px;border-bottom:1px solid #ffffff16}#menu td:first-child{width:38%;color:#9be2e4;text-align:right;font-size:10px;letter-spacing:.035em}#menu tr:first-child td{border-top:1px solid #ffffff16}
 #vc-runtime-error{position:fixed;z-index:9999;left:50%;top:12px;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));padding:12px 16px;border:1px solid #ff657788;border-radius:12px;background:#190d16f2;color:#fff;box-shadow:0 12px 40px #000b;font:13px/1.5 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}#vc-runtime-error b{color:#ff9daf}
 
-/* Vice City Human Interaction HUD */
-#vc-interact-wrap{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:min(600px,calc(100vw - 28px))}
+/* Interaction HUD, Hustle Pill, Heat Pulse & Face Inspector Bar */
+#vc-top-status{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:24;display:flex;align-items:center;gap:10px;pointer-events:none;flex-wrap:wrap;justify-content:center}
+#vc-env-badge,#vc-hustle-pill,#vc-heat-pill{padding:5px 12px;border-radius:999px;border:1px solid #ffffff26;background:rgba(10,13,22,.8);color:#e4e0ec;font-size:11px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(10px);box-shadow:0 6px 20px #0007}
+#vc-env-badge span{color:#8de4e4}
+#vc-hustle-pill{display:none;border-color:#ffd98a66;color:#ffe4a8}
+#vc-hustle-pill.active{display:inline-flex;align-items:center;gap:6px}
+#vc-heat-pill{display:none;border-color:#ff5a7888;color:#ff9bb0;animation:vcSiren .8s ease-in-out infinite alternate}
+#vc-heat-pill.active{display:inline-flex;align-items:center;gap:6px}
+@keyframes vcSiren{from{box-shadow:0 0 12px rgba(255,60,90,.45);border-color:#ff5274}to{box-shadow:0 0 14px rgba(60,170,255,.55);border-color:#59bfff}}
+
+#vc-interact-wrap{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:min(680px,calc(100vw - 24px))}
 #vc-speech{opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease;padding:9px 16px;border-radius:11px;border:1px solid #f79ac055;background:linear-gradient(135deg,rgba(22,15,28,.92),rgba(10,13,22,.88));color:#f9f4f7;font-size:13px;line-height:1.4;text-align:center;box-shadow:0 12px 32px #0009;backdrop-filter:blur(10px)}
 #vc-speech.show{opacity:1;transform:translateY(0)}
 #vc-speech b{color:#78f0f0;letter-spacing:.05em;text-transform:uppercase;font-size:11px;margin-right:6px}
 #vc-prompt{opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease;padding:8px 16px;border-radius:999px;border:1px solid #6fe6ec66;background:linear-gradient(90deg,rgba(12,18,29,.9),rgba(28,14,30,.9));color:#f5f4f8;font-size:12px;font-weight:600;letter-spacing:.03em;box-shadow:0 10px 28px #0009,0 0 18px #4ce2ed22;backdrop-filter:blur(10px);white-space:nowrap}
 #vc-prompt.show{opacity:1;transform:translateY(0)}
-#vc-prompt kbd,#vc-action-strip kbd{display:inline-block;padding:1px 6px;margin-right:4px;border-radius:5px;border:1px solid #8de4e488;background:#8de4e424;color:#8de4e4;font-family:inherit;font-size:11px;font-weight:800}
-#vc-action-strip{opacity:.88;padding:5px 12px;border-radius:999px;border:1px solid #ffffff1c;background:rgba(9,11,18,.72);color:#c9c5d3;font-size:10px;letter-spacing:.03em;backdrop-filter:blur(8px);white-space:nowrap}
+#vc-prompt kbd,#vc-action-strip kbd,#vc-face-bar kbd{display:inline-block;padding:1px 6px;margin-right:4px;border-radius:5px;border:1px solid #8de4e488;background:#8de4e424;color:#8de4e4;font-family:inherit;font-size:11px;font-weight:800}
+#vc-action-strip{opacity:.9;padding:5px 12px;border-radius:999px;border:1px solid #ffffff1c;background:rgba(9,11,18,.76);color:#c9c5d3;font-size:10px;letter-spacing:.03em;backdrop-filter:blur(8px);white-space:nowrap}
 #vc-action-strip.hidden{display:none}
+#vc-face-bar{display:none;padding:7px 14px;border-radius:999px;border:1px solid #f79ac066;background:rgba(16,12,24,.88);color:#f4eef8;font-size:11px;backdrop-filter:blur(10px);white-space:nowrap}
+#vc-face-bar.active{display:block}
 #vc-toast-layer{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:26;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .vc-toast{padding:6px 14px;border-radius:999px;border:1px solid #ffffff33;background:rgba(12,15,24,.88);color:#a6f5b9;font-weight:800;font-size:13px;letter-spacing:.06em;box-shadow:0 8px 24px #0008;animation:vcToastUp 1.7s ease forwards}
 .vc-toast.pink{color:#ff9ac5;border-color:#ff9ac555}
@@ -90,20 +100,113 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 `;
 
-    // Self-contained Realistic Anatomical Human Head + Auto-Matched Skin Portrait Maps + Vice City Interactions Engine.
     function vcEnhancementModule() {
       if (window.__VC_ENHANCED_ACTIVE__) return;
       window.__VC_ENHANCED_ACTIVE__ = true;
 
-      // Localhost heartbeat support for gta_agent.py watchdog
       if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
         setInterval(function () { fetch('/ping').catch(function () {}); }, 2500);
       }
 
       // -----------------------------------------------------------------------
-      // 1. PROCEDURAL RETRO VICE CITY AUDIO (Web Audio API)
+      // 1. RENDERER & PROCEDURAL HDRI ENVIRONMENT + SUBSURFACE SKIN SHADER
+      // -----------------------------------------------------------------------
+      try {
+        if (THREE.ACESFilmicToneMapping !== undefined) R.toneMapping = THREE.ACESFilmicToneMapping;
+        if (THREE.PCFSoftShadowMap !== undefined && R.shadowMap) R.shadowMap.type = THREE.PCFSoftShadowMap;
+      } catch (e) {}
+
+      function buildCoastalEnvMap() {
+        try {
+          if (typeof THREE.PMREMGenerator !== 'function') return;
+          var pmrem = new THREE.PMREMGenerator(R);
+          if (pmrem.compileEquirectangularShader) pmrem.compileEquirectangularShader();
+
+          var envScene = new THREE.Scene();
+          var skyCanvas = document.createElement('canvas');
+          skyCanvas.width = 512; skyCanvas.height = 256;
+          var sg = skyCanvas.getContext('2d');
+          var grad = sg.createLinearGradient(0, 0, 0, 256);
+          grad.addColorStop(0.00, '#181430');
+          grad.addColorStop(0.32, '#5c3156');
+          grad.addColorStop(0.49, '#ff9170');
+          grad.addColorStop(0.55, '#ffd7a8');
+          grad.addColorStop(0.62, '#2d3242');
+          grad.addColorStop(1.00, '#12151f');
+          sg.fillStyle = grad;
+          sg.fillRect(0, 0, 512, 256);
+
+          var sunGlow = sg.createRadialGradient(140, 122, 4, 140, 122, 68);
+          sunGlow.addColorStop(0, 'rgba(255,250,235,1)');
+          sunGlow.addColorStop(0.25, 'rgba(255,196,130,0.85)');
+          sunGlow.addColorStop(1, 'rgba(255,140,120,0)');
+          sg.fillStyle = sunGlow;
+          sg.fillRect(60, 50, 160, 150);
+
+          var cyanBounce = sg.createRadialGradient(380, 140, 4, 380, 140, 70);
+          cyanBounce.addColorStop(0, 'rgba(110,245,255,0.65)');
+          cyanBounce.addColorStop(1, 'rgba(110,245,255,0)');
+          sg.fillStyle = cyanBounce;
+          sg.fillRect(300, 70, 160, 140);
+
+          var skyTex = new THREE.CanvasTexture(skyCanvas);
+          if ('colorSpace' in skyTex && THREE.SRGBColorSpace) skyTex.colorSpace = THREE.SRGBColorSpace;
+          else if ('encoding' in skyTex && THREE.sRGBEncoding) skyTex.encoding = THREE.sRGBEncoding;
+
+          var dome = new THREE.Mesh(
+            new THREE.SphereGeometry(20, 24, 16),
+            new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide })
+          );
+          envScene.add(dome);
+          var envRT = pmrem.fromScene(envScene, 0.04);
+          scene.environment = envRT.texture;
+          pmrem.dispose();
+        } catch (e) {}
+      }
+      buildCoastalEnvMap();
+
+      function applySubsurfaceSkinShader(mat, sssStrength) {
+        if (!mat || mat.userData.__vcSSSPatched) return;
+        mat.userData.__vcSSSPatched = true;
+        var hasModernChunks = THREE.ShaderChunk && THREE.ShaderChunk.lights_fragment_begin &&
+          THREE.ShaderChunk.lights_fragment_begin.indexOf('geometryNormal') !== -1;
+        var hasClassicChunks = THREE.ShaderChunk && THREE.ShaderChunk.lights_fragment_begin &&
+          THREE.ShaderChunk.lights_fragment_begin.indexOf('geometry.normal') !== -1;
+        if (!hasModernChunks && !hasClassicChunks) return;
+
+        mat.onBeforeCompile = function (shader) {
+          shader.uniforms.vcSSSColor = { value: new THREE.Color(0xd94836) };
+          shader.uniforms.vcSSSStrength = { value: sssStrength || 0.24 };
+          if (shader.fragmentShader.indexOf('#include <lights_fragment_end>') === -1) return;
+
+          shader.fragmentShader =
+            'uniform vec3 vcSSSColor;\nuniform float vcSSSStrength;\n' +
+            shader.fragmentShader;
+
+          var normalExpr = hasModernChunks ? 'geometryNormal' : 'geometry.normal';
+          var viewExpr = hasModernChunks ? 'geometryViewDir' : 'geometry.viewDir';
+          var sssChunk =
+            '\n#include <lights_fragment_end>\n' +
+            '{\n' +
+            '  float vcNdotV = clamp(dot(' + normalExpr + ', ' + viewExpr + '), 0.0, 1.0);\n' +
+            '  float vcRimSSS = pow(1.0 - vcNdotV, 2.2) * vcSSSStrength;\n' +
+            '  float vcSoftTerm = clamp(dot(' + normalExpr + ', normalize(vec3(0.3, 0.6, 0.7))) * 0.5 + 0.5, 0.0, 1.0);\n' +
+            '  reflectedLight.directDiffuse += diffuseColor.rgb * vcSSSColor * (vcRimSSS * 0.75 + vcSoftTerm * vcSSSStrength * 0.35);\n' +
+            '}\n';
+          shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', sssChunk);
+        };
+        mat.customProgramCacheKey = function () { return 'vc_sss_skin_v2'; };
+        mat.needsUpdate = true;
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. PROCEDURAL AUDIO (SFX + 80s SYNTHWAVE RADIO)
       // -----------------------------------------------------------------------
       var audioCtx = null;
+      var radioPlaying = false;
+      var radioTimer = null;
+      var radioStep = 0;
+
       function getAudio() {
         try {
           if (!audioCtx) {
@@ -113,6 +216,60 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
           return audioCtx;
         } catch (e) { return null; }
+      }
+
+      function toggleRadio() {
+        var ctx = getAudio();
+        if (!ctx) return;
+        radioPlaying = !radioPlaying;
+        if (radioPlaying) {
+          showToast('RADIO: NEON WAVE FM ON', 'pink');
+          var bassNotes = [55.0, 55.0, 65.41, 73.42, 55.0, 55.0, 82.41, 73.42];
+          var arpNotes = [220, 261.63, 329.63, 392.0, 440, 392.0, 329.63, 261.63];
+          radioTimer = setInterval(function () {
+            if (!radioPlaying) return;
+            try {
+              var t = ctx.currentTime;
+              var bOsc = ctx.createOscillator();
+              var bFilt = ctx.createBiquadFilter();
+              var bGain = ctx.createGain();
+              bOsc.type = 'sawtooth';
+              bOsc.frequency.setValueAtTime(bassNotes[Math.floor(radioStep / 2) % bassNotes.length], t);
+              bFilt.type = 'lowpass';
+              bFilt.frequency.setValueAtTime(520, t);
+              bFilt.frequency.exponentialRampToValueAtTime(170, t + 0.16);
+              bGain.gain.setValueAtTime(0.055, t);
+              bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+              bOsc.connect(bFilt); bFilt.connect(bGain); bGain.connect(ctx.destination);
+              bOsc.start(t); bOsc.stop(t + 0.18);
+
+              var aOsc = ctx.createOscillator();
+              var aGain = ctx.createGain();
+              aOsc.type = 'triangle';
+              aOsc.frequency.setValueAtTime(arpNotes[radioStep % arpNotes.length], t);
+              aGain.gain.setValueAtTime(0.028, t);
+              aGain.gain.exponentialRampToValueAtTime(0.0005, t + 0.14);
+              aOsc.connect(aGain); aGain.connect(ctx.destination);
+              aOsc.start(t); aOsc.stop(t + 0.15);
+
+              if (radioStep % 4 === 0) {
+                var kOsc = ctx.createOscillator();
+                var kGain = ctx.createGain();
+                kOsc.type = 'sine';
+                kOsc.frequency.setValueAtTime(115, t);
+                kOsc.frequency.exponentialRampToValueAtTime(36, t + 0.12);
+                kGain.gain.setValueAtTime(0.08, t);
+                kGain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+                kOsc.connect(kGain); kGain.connect(ctx.destination);
+                kOsc.start(t); kOsc.stop(t + 0.14);
+              }
+              radioStep++;
+            } catch (err) {}
+          }, 185);
+        } else {
+          if (radioTimer) { clearInterval(radioTimer); radioTimer = null; }
+          showToast('RADIO OFF', 'cyan');
+        }
       }
 
       function playSfx(type) {
@@ -215,14 +372,23 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       }
 
       // -----------------------------------------------------------------------
-      // 2. HUD OVERLAYS, SUBTITLES, TOASTS & CONTROLS TABLE INJECTION
+      // 3. HUD OVERLAYS, HUSTLE TRACKER, HEAT & FACE INSPECTOR UI
       // -----------------------------------------------------------------------
+      var topBar = document.createElement('div');
+      topBar.id = 'vc-top-status';
+      topBar.innerHTML =
+        '<div id="vc-env-badge">SKY: <span>GOLDEN HOUR</span></div>' +
+        '<div id="vc-hustle-pill"></div>' +
+        '<div id="vc-heat-pill"></div>';
+      document.body.appendChild(topBar);
+
       var uiWrap = document.createElement('div');
       uiWrap.id = 'vc-interact-wrap';
       uiWrap.innerHTML =
         '<div id="vc-speech" aria-live="polite"></div>' +
         '<div id="vc-prompt"></div>' +
-        '<div id="vc-action-strip"><kbd>X</kbd>Interact &nbsp;|&nbsp; <kbd>Q</kbd>Punch/Kick &nbsp;|&nbsp; <kbd>Z</kbd>Emote &nbsp;|&nbsp; <kbd>B</kbd>Shades &nbsp;|&nbsp; <kbd>U</kbd>Face Cam</div>';
+        '<div id="vc-face-bar">FACE INSPECTOR: Drag to Orbit · Scroll to Zoom · <kbd>1</kbd>Relaxed <kbd>2</kbd>Smirk <kbd>3</kbd>Intense <kbd>4</kbd>Surprised · <kbd>U</kbd>Exit</div>' +
+        '<div id="vc-action-strip"><kbd>X</kbd>Interact &nbsp;|&nbsp; <kbd>Q</kbd>Melee &nbsp;|&nbsp; <kbd>Z</kbd>Emote &nbsp;|&nbsp; <kbd>B</kbd>Shades &nbsp;|&nbsp; <kbd>U</kbd>Face Cam &nbsp;|&nbsp; <kbd>T</kbd>Sky &nbsp;|&nbsp; <kbd>M</kbd>Radio</div>';
       document.body.appendChild(uiWrap);
 
       var toastLayer = document.createElement('div');
@@ -232,6 +398,10 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       var elSpeech = document.getElementById('vc-speech');
       var elPrompt = document.getElementById('vc-prompt');
       var elStrip = document.getElementById('vc-action-strip');
+      var elFaceBar = document.getElementById('vc-face-bar');
+      var elEnvBadge = document.getElementById('vc-env-badge');
+      var elHustlePill = document.getElementById('vc-hustle-pill');
+      var elHeatPill = document.getElementById('vc-heat-pill');
       var speechTimer = 0;
 
       function showSpeech(speaker, text, duration) {
@@ -257,16 +427,17 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             extra.style.marginTop = '4px';
             extra.style.borderTop = '1px solid rgba(255,255,255,.15)';
             extra.style.paddingTop = '4px';
-            extra.innerHTML = '<b>X</b> Interact &nbsp; <b>Q</b> Punch/Kick &nbsp; <b>Z</b> Emote &nbsp; <b>B</b> Shades &nbsp; <b>U</b> Face Cam';
+            extra.innerHTML = '<b>X</b> Interact &nbsp; <b>Q</b> Melee &nbsp; <b>Z</b> Emote &nbsp; <b>B</b> Shades &nbsp; <b>U</b> Face Cam &nbsp; <b>T</b> Weather/Sky &nbsp; <b>M</b> Radio';
             help.appendChild(extra);
           }
           var tbl = document.querySelector('#menu table');
           if (tbl && !tbl.dataset.vcPatched) {
             tbl.dataset.vcPatched = '1';
             var rows = [
-              ['X', 'Interact with ATMs, vending machines, payphones, benches & NPCs'],
+              ['X', 'Interact with ATMs, vending machines, payphones (hustles), benches & NPCs'],
               ['Q', '3-hit melee punch / kick combo (NPCs & street props)'],
-              ['Z / B / U', 'Emotes (Z), Vice Aviator shades (B), Close-up Face Cam (U)']
+              ['U + Drag', '360° Next-Gen Face Inspector (1–4 expressions, Scroll zoom)'],
+              ['T / M', 'Cycle Time-of-Day & Rain (T) · Synthwave Radio FM (M)']
             ];
             rows.forEach(function (r) {
               var tr = document.createElement('tr');
@@ -341,21 +512,19 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       }
 
       // -----------------------------------------------------------------------
-      // 3. REALISTIC ANATOMICAL HUMAN HEAD + LINEAR-UV PORTRAIT TEXTURE ENGINE
+      // 4. NEXT-GEN ANATOMICAL HUMAN HEAD + 3D EYES/EYELIDS + NORMAL-MAPPED SKIN
       // -----------------------------------------------------------------------
       function setTexSRGB(tex) {
         if (!tex) return;
         if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
         else if ('encoding' in tex && THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
       }
-
       function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
       function gauss(d, s) { return Math.exp(-(d * d) / (2 * s * s)); }
       function smoothstep(a, b, x) {
         var t = clamp((x - a) / (b - a), 0, 1);
         return t * t * (3 - 2 * t);
       }
-
       function mulberry32(seed) {
         return function () {
           var t = seed += 0x6D2B79F5;
@@ -364,8 +533,6 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       }
-
-      // Convert THREE.Color to CSS rgba string with lightness/saturation tweaks
       function rgbaCol(col, mulR, mulG, mulB, alpha) {
         var r = clamp(Math.round(col.r * 255 * mulR), 0, 255);
         var g = clamp(Math.round(col.g * 255 * mulG), 0, 255);
@@ -373,37 +540,80 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
       }
 
-      // Evaluate exact anatomical human skull + facial surface for any angle phi (-PI..PI) and vertical y (-1..1).
-      // Width/height = 0.66 (true slim adult human skull, NOT a round ball/pumpkin!).
-      // Eyes sit at y = +0.04 (true human midpoint), nose tip at y = -0.26, mouth at y = -0.54, chin at y = -0.98.
+      function heightCanvasToNormalTexture(heightCanvas, strength) {
+        var w = heightCanvas.width, h = heightCanvas.height;
+        var ctx = heightCanvas.getContext('2d');
+        var src = ctx.getImageData(0, 0, w, h).data;
+        var normC = document.createElement('canvas');
+        normC.width = w; normC.height = h;
+        var nCtx = normC.getContext('2d');
+        var out = nCtx.createImageData(w, h);
+        var dst = out.data;
+
+        function sample(x, y) {
+          var cx = x < 0 ? 0 : (x >= w ? w - 1 : x);
+          var cy = y < 0 ? 0 : (y >= h ? h - 1 : y);
+          return src[(cy * w + cx) * 4] / 255.0;
+        }
+
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var hL = sample(x - 1, y);
+            var hR = sample(x + 1, y);
+            var hU = sample(x, y - 1);
+            var hD = sample(x, y + 1);
+            var dx = (hL - hR) * strength;
+            var dy = (hU - hD) * strength;
+            var dz = 1.0;
+            var invLen = 1.0 / Math.sqrt(dx * dx + dy * dy + dz * dz);
+            var idx = (y * w + x) * 4;
+            dst[idx]     = Math.round((dx * invLen * 0.5 + 0.5) * 255);
+            dst[idx + 1] = Math.round((dy * invLen * 0.5 + 0.5) * 255);
+            dst[idx + 2] = Math.round((dz * invLen * 0.5 + 0.5) * 255);
+            dst[idx + 3] = 255;
+          }
+        }
+        nCtx.putImageData(out, 0, 0);
+        return new THREE.CanvasTexture(normC);
+      }
+
+      var sharedBodySkinNormal = null;
+      function getSharedBodySkinNormal() {
+        if (sharedBodySkinNormal) return sharedBodySkinNormal;
+        var c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        var g = c.getContext('2d');
+        g.fillStyle = 'rgb(128,128,128)';
+        g.fillRect(0, 0, 256, 256);
+        var rand = mulberry32(9911);
+        for (var i = 0; i < 3200; i++) {
+          var x = rand() * 256, y = rand() * 256;
+          g.fillStyle = rand() < 0.55 ? 'rgb(112,112,112)' : 'rgb(142,142,142)';
+          g.fillRect(x, y, 1.5, 1.5);
+        }
+        sharedBodySkinNormal = heightCanvasToNormalTexture(c, 1.8);
+        sharedBodySkinNormal.wrapS = sharedBodySkinNormal.wrapT = THREE.RepeatWrapping;
+        sharedBodySkinNormal.repeat.set(3, 3);
+        return sharedBodySkinNormal;
+      }
+
       function evalHumanHeadPoint(phi, y0, isFemale) {
         var absP = Math.abs(phi);
         var sinP = Math.sin(phi);
         var cosP = Math.cos(phi);
-
-        // Smooth elliptical vertical profile from crown (+1) to chin (-1)
         var rVert = Math.sqrt(Math.max(0.0001, 1.0 - y0 * y0));
 
-        // Slim realistic human cranium proportions
-        var baseW = isFemale ? 0.63 : 0.67;
-        var baseD = isFemale ? 0.78 : 0.81;
+        var baseW = isFemale ? 0.635 : 0.675;
+        var baseD = isFemale ? 0.785 : 0.815;
 
-        // Taper lower third dramatically into a realistic human jawline & chin (no fat round cheeks!)
         var lowerT = smoothstep(0.04, -0.92, y0);
         var backFactor = smoothstep(0.6, 2.2, absP);
-        // Back of lower skull tucks inward into the neck; front tapers to a clean chin
         var jawNarrowX = isFemale
-          ? (1.0 - lowerT * (0.42 + 0.12 * backFactor))
-          : (1.0 - lowerT * (0.30 + 0.14 * backFactor));
+          ? (1.0 - lowerT * (0.43 + 0.12 * backFactor))
+          : (1.0 - lowerT * (0.29 + 0.14 * backFactor));
 
-        // Distinct male gonial jaw angle at side of jaw (y = -0.58, |phi| = 0.95)
-        var gonialJaw = (!isFemale ? 0.052 : 0.012) * gauss(y0 - (-0.56), 0.14) * gauss(absP - 0.96, 0.28);
-
-        // Subtle temple flatness above cheekbones (makes silhouette unmistakably human!)
-        var templeFlat = -0.045 * gauss(y0 - 0.28, 0.18) * gauss(absP - 0.98, 0.26);
-
-        // Back of cranium (occiput) fullness + clean tuck under back of skull into neck
-        var occiput = 0.075 * gauss(y0 - 0.16, 0.34) * smoothstep(1.35, 2.65, absP);
+        var gonialJaw = (!isFemale ? 0.056 : 0.014) * gauss(y0 - (-0.56), 0.14) * gauss(absP - 0.96, 0.27);
+        var templeFlat = -0.048 * gauss(y0 - 0.28, 0.18) * gauss(absP - 0.98, 0.25);
+        var occiput = 0.078 * gauss(y0 - 0.16, 0.34) * smoothstep(1.35, 2.65, absP);
         var neckTuck = -0.22 * smoothstep(-0.45, -0.94, y0) * smoothstep(0.85, 2.2, absP);
 
         var rx = baseW * jawNarrowX + gonialJaw + templeFlat;
@@ -413,95 +623,71 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var y = y0 * (isFemale ? 1.01 : 1.03);
         var z = cosP * rVert * rz;
 
-        // Keep front face plane flatter like a real human face (less curved than a sphere)
-        if (absP < 1.35) {
+        if (absP < 1.38) {
           var frontPlane = gauss(absP, 0.58) * gauss(y0 + 0.12, 0.55);
           z -= 0.032 * frontPlane;
 
           var dz = 0;
+          dz += (isFemale ? 0.030 : 0.056) * gauss(y0 - 0.225, 0.072) * gauss(absP, 0.48);
+          dz -= 0.142 * gauss(y0 - 0.045, 0.068) * gauss(absP - 0.365, 0.138);
+          dz += (isFemale ? 0.054 : 0.044) * gauss(y0 - (-0.155), 0.105) * gauss(absP - 0.60, 0.21);
+          x += Math.sign(phi) * (isFemale ? 0.025 : 0.020) * gauss(y0 - (-0.14), 0.11) * gauss(absP - 0.72, 0.20);
+          dz -= (isFemale ? 0.026 : 0.038) * gauss(y0 - (-0.42), 0.11) * gauss(absP - 0.56, 0.17);
 
-          // 1. Forehead & Brow Ridge (stronger on male)
-          dz += (isFemale ? 0.024 : 0.048) * gauss(y0 - 0.23, 0.072) * gauss(absP, 0.46);
-
-          // 2. Recessed Eye Sockets (eyes sit naturally inside orbital cavities)
-          dz -= 0.068 * gauss(y0 - 0.04, 0.075) * gauss(absP - 0.37, 0.155);
-          // Soft eyelid plane inside socket
-          dz += 0.018 * gauss(y0 - 0.065, 0.028) * gauss(absP - 0.37, 0.11);
-
-          // 3. Sculpted Cheekbones (zygomatic arch) & slim lower cheeks
-          dz += (isFemale ? 0.048 : 0.038) * gauss(y0 - (-0.16), 0.11) * gauss(absP - 0.62, 0.22);
-          x += Math.sign(phi) * (isFemale ? 0.024 : 0.018) * gauss(y0 - (-0.14), 0.11) * gauss(absP - 0.72, 0.20);
-          dz -= (isFemale ? 0.026 : 0.034) * gauss(y0 - (-0.42), 0.11) * gauss(absP - 0.58, 0.18);
-
-          // 4. Prominent Sculpted Human Nose (Nasion -> Straight Bridge -> Defined Tip -> Nostril Wings)
-          var nasion = -0.026 * gauss(y0 - 0.10, 0.038) * gauss(absP, 0.085);
+          var nasion = -0.030 * gauss(y0 - 0.105, 0.036) * gauss(absP, 0.085);
           var bridgeEnv = smoothstep(0.14, 0.00, y0) * smoothstep(-0.35, -0.21, y0);
           var bridgeSlope = smoothstep(0.12, -0.25, y0);
-          var noseBridge = bridgeEnv * ((isFemale ? 0.145 : 0.175) * bridgeSlope + 0.04) * gauss(absP, 0.082 + 0.022 * bridgeSlope);
-          var noseTip = (isFemale ? 0.095 : 0.112) * gauss(y0 - (-0.265), 0.046) * gauss(absP, 0.090);
-          var noseWings = (isFemale ? 0.045 : 0.056) * gauss(y0 - (-0.285), 0.036) * gauss(absP - 0.135, 0.046);
-          var noseBaseCut = -0.052 * gauss(y0 - (-0.345), 0.026) * gauss(absP, 0.15);
+          var noseBridge = bridgeEnv * ((isFemale ? 0.155 : 0.185) * bridgeSlope + 0.045) * gauss(absP, 0.078 + 0.020 * bridgeSlope);
+          var noseTip = (isFemale ? 0.102 : 0.118) * gauss(y0 - (-0.265), 0.044) * gauss(absP, 0.086);
+          var noseWings = (isFemale ? 0.050 : 0.062) * gauss(y0 - (-0.285), 0.034) * gauss(absP - 0.132, 0.044);
+          var noseBaseCut = -0.056 * gauss(y0 - (-0.345), 0.026) * gauss(absP, 0.15);
           dz += nasion + noseBridge + noseTip + noseWings + noseBaseCut;
 
-          // 5. Realistic Muzzle, Philtrum & Sculpted Lips
-          dz += 0.036 * gauss(y0 - (-0.52), 0.12) * gauss(absP, 0.28);
-          // Upper lip with Cupid's bow
-          var cupid = 1.0 - 0.22 * gauss(absP, 0.035);
-          dz += (isFemale ? 0.048 : 0.038) * cupid * gauss(y0 - (-0.495), 0.026) * gauss(absP, 0.175);
-          // Mouth line indentation
-          dz -= 0.028 * gauss(y0 - (-0.540), 0.015) * gauss(absP, 0.215);
-          // Lower lip fullness
-          dz += (isFemale ? 0.052 : 0.042) * gauss(y0 - (-0.585), 0.030) * gauss(absP, 0.155);
-          // Chin cleft / labiomental fold
-          dz -= 0.038 * gauss(y0 - (-0.685), 0.044) * gauss(absP, 0.20);
-          // Strong sculpted human chin projecting slightly forward and down
-          dz += (isFemale ? 0.075 : 0.105) * gauss(y0 - (-0.845), 0.10) * gauss(absP, isFemale ? 0.17 : 0.24);
-          y -= (isFemale ? 0.042 : 0.055) * gauss(y0 - (-0.88), 0.10) * gauss(absP, 0.26);
+          dz += 0.038 * gauss(y0 - (-0.52), 0.12) * gauss(absP, 0.28);
+          dz -= 0.015 * gauss(absP - (0.16 + (-0.28 - y0) * 0.25), 0.028) * smoothstep(-0.26, -0.35, y0) * smoothstep(-0.62, -0.45, y0);
+          var cupid = 1.0 - 0.24 * gauss(absP, 0.035);
+          dz += (isFemale ? 0.054 : 0.042) * cupid * gauss(y0 - (-0.495), 0.025) * gauss(absP, 0.172);
+          dz -= 0.032 * gauss(y0 - (-0.540), 0.014) * gauss(absP, 0.215);
+          dz += (isFemale ? 0.058 : 0.046) * gauss(y0 - (-0.585), 0.028) * gauss(absP, 0.152);
+          dz -= 0.042 * gauss(y0 - (-0.685), 0.042) * gauss(absP, 0.20);
+
+          dz += (isFemale ? 0.078 : 0.110) * gauss(y0 - (-0.845), 0.10) * gauss(absP, isFemale ? 0.17 : 0.24);
+          y -= (isFemale ? 0.042 : 0.056) * gauss(y0 - (-0.88), 0.10) * gauss(absP, 0.26);
 
           z += dz;
         }
-
         return [x, y, z];
       }
 
-      // Build clean parametric sculpted human head BufferGeometry with distortion-free LINEAR vertical UVs!
       var sculptedHeadGeoCache = {};
       function getSculptedHeadGeometry(isFemale) {
         var key = isFemale ? 'female' : 'male';
         if (sculptedHeadGeoCache[key]) return sculptedHeadGeoCache[key];
 
-        var segU = 64, segV = 48;
-        var positions = [];
-        var uvs = [];
-        var indices = [];
+        var segU = 96, segV = 72;
+        var positions = [], uvs = [], indices = [];
 
         for (var j = 0; j <= segV; j++) {
-          var vTex = j / segV; // 0 = crown (+1), 1 = chin (-1)
-          // Slightly pack rings near poles to avoid pinch, while keeping linear UV!
+          var vTex = j / segV;
           var y0 = Math.cos(vTex * Math.PI);
-          var uvY = (y0 + 1.0) * 0.5; // Linear height UV: 1 at crown, 0.5 at eye midline, 0 at chin!
-
+          var uvY = (y0 + 1.0) * 0.5;
           for (var i = 0; i <= segU; i++) {
-            var u = i / segU; // 0 = back (-PI), 0.5 = front (0), 1 = back (+PI)
+            var u = i / segU;
             var phi = (u - 0.5) * Math.PI * 2;
             var pt = evalHumanHeadPoint(phi, y0, isFemale);
             positions.push(pt[0], pt[1], pt[2]);
             uvs.push(u, uvY);
           }
         }
-
         var row = segU + 1;
         for (var j2 = 0; j2 < segV; j2++) {
           for (var i2 = 0; i2 < segU; i2++) {
-            var a = j2 * row + i2;
-            var b = (j2 + 1) * row + i2;
-            var c = j2 * row + (i2 + 1);
-            var d = (j2 + 1) * row + (i2 + 1);
+            var a = j2 * row + i2, b = (j2 + 1) * row + i2;
+            var c = j2 * row + (i2 + 1), d = (j2 + 1) * row + (i2 + 1);
             if (j2 > 0) indices.push(a, b, c);
             if (j2 < segV - 1) indices.push(b, d, c);
           }
         }
-
         var geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
@@ -511,36 +697,88 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         return geo;
       }
 
-      // Build sleek, skull-hugging sculpted 3D hair shell (NO floating spheres, NO mushroom caps!)
+      var eyeTexCache = {};
+      function getEyeballTexture(irisInner, irisOuter, seed) {
+        var key = irisInner + '_' + irisOuter;
+        if (eyeTexCache[key]) return eyeTexCache[key];
+
+        var S = 512;
+        var c = document.createElement('canvas'); c.width = S; c.height = S;
+        var g = c.getContext('2d');
+        var rand = mulberry32(seed || 7788);
+
+        var sclGrad = g.createLinearGradient(0, 0, 0, S);
+        sclGrad.addColorStop(0.00, '#f4efe9');
+        sclGrad.addColorStop(0.32, '#f5f0ea');
+        sclGrad.addColorStop(0.55, '#ede0dc');
+        sclGrad.addColorStop(1.00, '#d8beb9');
+        g.fillStyle = sclGrad;
+        g.fillRect(0, 0, S, S);
+
+        for (var v = 0; v < 42; v++) {
+          var vx = rand() * S;
+          var vy = S * (0.25 + rand() * 0.25);
+          g.strokeStyle = 'rgba(182,58,64,' + (0.09 + rand() * 0.12) + ')';
+          g.lineWidth = 0.8 + rand() * 1.1;
+          g.beginPath();
+          g.moveTo(vx, vy);
+          g.quadraticCurveTo(vx + (rand() - 0.5) * 35, vy - 18, vx + (rand() - 0.5) * 45, vy - 38);
+          g.stroke();
+        }
+
+        var yPupil = 38;
+        var yIrisEnd = 104;
+        var irisGrad = g.createLinearGradient(0, yPupil, 0, yIrisEnd);
+        irisGrad.addColorStop(0.00, '#070709');
+        irisGrad.addColorStop(0.12, irisInner);
+        irisGrad.addColorStop(0.55, irisOuter);
+        irisGrad.addColorStop(0.88, '#17161e');
+        irisGrad.addColorStop(1.00, 'rgba(30,26,32,0.0)');
+        g.fillStyle = irisGrad;
+        g.fillRect(0, yPupil, S, yIrisEnd - yPupil);
+
+        for (var f = 0; f < 220; f++) {
+          var fx = (f / 220) * S + (rand() - 0.5) * 2.5;
+          g.strokeStyle = f % 3 === 0 ? 'rgba(255,244,218,0.22)' : 'rgba(12,10,16,0.28)';
+          g.lineWidth = 1.0 + rand() * 1.6;
+          g.beginPath();
+          g.moveTo(fx, yPupil + 5);
+          g.lineTo(fx + (rand() - 0.5) * 3, yIrisEnd - 6);
+          g.stroke();
+        }
+
+        g.fillStyle = '#040507';
+        g.fillRect(0, 0, S, yPupil + 2);
+
+        var tex = new THREE.CanvasTexture(c);
+        tex.flipY = false;
+        setTexSRGB(tex);
+        eyeTexCache[key] = tex;
+        return tex;
+      }
+
       var sculptedHairGeoCache = {};
       function getSculptedHairGeometry(style) {
         if (sculptedHairGeoCache[style]) return sculptedHairGeoCache[style];
         var isFemale = (style === 'lucia');
-        var segU = 56, segV = 36;
-        var positions = [];
-        var uvs = [];
-        var indices = [];
+        var segU = 64, segV = 42;
+        var positions = [], uvs = [], indices = [];
 
         for (var j = 0; j <= segV; j++) {
-          var t = j / segV; // 0 = crown, 1 = hair hem
-          var yCrown = 1.0;
-
+          var t = j / segV;
           for (var i = 0; i <= segU; i++) {
             var u = i / segU;
             var phi = (u - 0.5) * Math.PI * 2;
             var absP = Math.abs(phi);
 
-            // Compute exact natural hairline bottom edge yBottom(phi) around the skull
             var yBottom;
             if (style === 'jason') {
-              // High natural male forehead (+0.60), sweeps down around temples (+0.32), crisp sideburns (-0.08), clean taper at nape (-0.42)
               var frontMask = smoothstep(1.25, 0.45, absP);
               var templeDip = -0.26 * gauss(absP - 1.15, 0.24);
               var sideburn = -0.34 * gauss(absP - 1.38, 0.14);
               var backNape = -0.44 * smoothstep(1.45, 2.35, absP);
               yBottom = 0.08 + frontMask * 0.54 + templeDip + sideburn + backNape;
             } else if (style === 'lucia') {
-              // Sleek parted hairline at forehead (+0.58), framing temples, flowing past ears down behind shoulders (-1.45 at back!)
               var fMask = smoothstep(1.10, 0.35, absP);
               var sideFlow = -0.95 * smoothstep(0.95, 1.85, absP);
               var backCascade = -0.62 * smoothstep(1.55, 2.75, absP);
@@ -550,61 +788,48 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
               yBottom = -0.05 + nfMask * 0.62 - 0.38 * smoothstep(1.4, 2.4, absP);
             }
 
-            var ySample = yCrown + (yBottom - yCrown) * t;
+            var ySample = 1.0 + (yBottom - 1.0) * t;
             var yClamped = clamp(ySample, -0.96, 0.999);
             var basePt = evalHumanHeadPoint(phi, yClamped, isFemale);
 
-            // Hair thickness off the skull (tapers to 0 right at the hairline edge for seamless fit!)
             var edgeTaper = smoothstep(1.0, 0.72, t);
-            var thick = 0.055 * edgeTaper + 0.014;
-
+            var thick = 0.052 * edgeTaper + 0.012;
             if (style === 'jason') {
-              // Styled swept-up Vice City waves on top front
-              var topVolume = 0.14 * smoothstep(0.55, 0.92, ySample) * smoothstep(1.3, 0.2, absP);
-              var waveRip = 0.018 * Math.sin(phi * 9.0 + t * 5.0) * edgeTaper;
-              thick += topVolume + waveRip;
+              thick += 0.145 * smoothstep(0.55, 0.92, ySample) * smoothstep(1.3, 0.2, absP) +
+                       0.022 * Math.sin(phi * 11.0 + t * 5.0) * edgeTaper;
             } else if (style === 'lucia') {
-              // Lush smooth parted volume at crown & flowing hair waves down the back
-              var crownLift = 0.085 * smoothstep(0.45, 0.92, ySample);
-              var partGroove = -0.026 * gauss(phi - 0.12, 0.08) * smoothstep(0.45, 0.90, ySample);
-              var waveBack = 0.022 * Math.sin(phi * 7.0 + ySample * 6.0) * smoothstep(0.8, 1.8, absP);
-              thick += crownLift + partGroove + waveBack;
+              thick += 0.088 * smoothstep(0.45, 0.92, ySample) -
+                       0.028 * gauss(phi - 0.12, 0.08) * smoothstep(0.45, 0.90, ySample) +
+                       0.025 * Math.sin(phi * 8.0 + ySample * 6.0) * smoothstep(0.8, 1.8, absP);
             } else {
-              thick += 0.09 * smoothstep(0.5, 0.9, ySample);
+              thick += 0.095 * smoothstep(0.5, 0.9, ySample);
             }
 
-            // Push outward smoothly along radial skull direction
             var nx = basePt[0], ny = Math.max(0, basePt[1]), nz = basePt[2];
             var nLen = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
             var hx = basePt[0] + (nx / nLen) * thick;
-            var hy = basePt[1] + (ny / nLen) * thick * (style === 'jason' ? 1.15 : 0.92);
+            var hy = basePt[1] + (ny / nLen) * thick * (style === 'jason' ? 1.16 : 0.92);
             var hz = basePt[2] + (nz / nLen) * thick;
 
-            // For Lucia's hair flowing below the head onto upper back/shoulders
             if (ySample < -0.82) {
               var drop = (-0.82 - ySample);
-              hy = basePt[1] - drop * 0.95;
+              hy = basePt[1] - drop * 0.96;
               hz -= drop * 0.22;
               hx *= (1.0 - drop * 0.12);
             }
-
             positions.push(hx, hy, hz);
             uvs.push(u * 3.0, t * 2.0);
           }
         }
-
         var row = segU + 1;
         for (var j2 = 0; j2 < segV; j2++) {
           for (var i2 = 0; i2 < segU; i2++) {
-            var a = j2 * row + i2;
-            var b = (j2 + 1) * row + i2;
-            var c = j2 * row + (i2 + 1);
-            var d = (j2 + 1) * row + (i2 + 1);
+            var a = j2 * row + i2, b = (j2 + 1) * row + i2;
+            var c = j2 * row + (i2 + 1), d = (j2 + 1) * row + (i2 + 1);
             if (j2 > 0) indices.push(a, b, c);
             indices.push(b, d, c);
           }
         }
-
         var geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
@@ -614,8 +839,6 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         return geo;
       }
 
-      // Generate Clean Studio-Lit 1024x1024 Realistic Human Portrait Maps (Diffuse + Bump + Roughness)
-      // Automatically color-matched to the character's real body skin tone!
       var portraitPackCache = {};
       function getPortraitTexturePack(cfg, bodySkinColor) {
         var skinHex = bodySkinColor ? bodySkinColor.getHexString() : 'e5bca0';
@@ -625,21 +848,18 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var W = 1024, H = 1024;
         var rand = mulberry32(cfg.seed || 1986);
 
-        // Start from the character's REAL body skin color so head and arms match 100% seamlessly!
         var baseCol = bodySkinColor ? bodySkinColor.clone() : new THREE.Color(0xe4ba9c);
-        // Very subtle warm skin calibration (never turns orange!)
-        baseCol.lerp(new THREE.Color(cfg.isFemale ? 0xe8bea2 : 0xdfb496), 0.22);
+        baseCol.lerp(new THREE.Color(cfg.isFemale ? 0xe8bea2 : 0xdfb496), 0.20);
 
         var diffC = document.createElement('canvas'); diffC.width = W; diffC.height = H;
         var g = diffC.getContext('2d');
 
-        var bumpC = document.createElement('canvas'); bumpC.width = W; bumpC.height = H;
-        var gb = bumpC.getContext('2d');
+        var heightC = document.createElement('canvas'); heightC.width = W; heightC.height = H;
+        var gh = heightC.getContext('2d');
 
         var roughC = document.createElement('canvas'); roughC.width = W; roughC.height = H;
         var gr = roughC.getContext('2d');
 
-        // Exact linear UV mapping matching getSculptedHeadGeometry!
         function pxOf(phi) { return (0.5 + phi / (Math.PI * 2)) * W; }
         function pyOf(y0) { return (1.0 - (y0 + 1.0) * 0.5) * H; }
 
@@ -657,270 +877,177 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           ctx.restore();
         }
 
-        // Base fills
         g.fillStyle = '#' + baseCol.getHexString();
         g.fillRect(0, 0, W, H);
-        gb.fillStyle = 'rgb(128,128,128)';
-        gb.fillRect(0, 0, W, H);
-        gr.fillStyle = 'rgb(172,172,172)';
+        gh.fillStyle = 'rgb(128,128,128)';
+        gh.fillRect(0, 0, W, H);
+        gr.fillStyle = 'rgb(162,162,162)';
         gr.fillRect(0, 0, W, H);
 
-        // --- A. Clean Natural Human Skin Color Zones (Bright, lifelike, zero muddy orange!) ---
-        // Soft sunlit forehead, nose ridge, cheekbones & chin highlights
-        softGlow(g, W * 0.5, pyOf(0.42), W * 0.14, H * 0.10, 'rgba(255,246,236,0.22)', 'rgba(255,246,236,0)');
-        softGlow(g, W * 0.5, pyOf(-0.10), W * 0.015, H * 0.085, 'rgba(255,248,240,0.30)', 'rgba(255,248,240,0)');
-        softGlow(g, W * 0.5, pyOf(-0.26), W * 0.018, H * 0.018, 'rgba(255,248,242,0.34)', 'rgba(255,248,242,0)');
-        softGlow(g, W * 0.5, pyOf(-0.84), W * 0.042, H * 0.036, 'rgba(255,244,234,0.20)', 'rgba(255,244,234,0)');
+        softGlow(g, W * 0.5, pyOf(0.44), W * 0.15, H * 0.10, 'rgba(255,244,228,0.22)', 'rgba(255,244,228,0)');
+        softGlow(g, W * 0.5, pyOf(-0.10), W * 0.016, H * 0.09, 'rgba(255,242,232,0.32)', 'rgba(255,242,232,0)');
+        softGlow(g, W * 0.5, pyOf(-0.26), W * 0.022, H * 0.022, 'rgba(235,145,128,0.22)', 'rgba(235,145,128,0)');
+        softGlow(g, W * 0.5, pyOf(-0.84), W * 0.045, H * 0.036, 'rgba(255,242,232,0.18)', 'rgba(255,242,232,0)');
 
-        // Subtle healthy peach-rose cheek warmth
-        var blushStr = cfg.isFemale ? 'rgba(222,126,124,0.18)' : 'rgba(204,118,108,0.11)';
-        softGlow(g, pxOf(-0.56), pyOf(-0.18), W * 0.068, H * 0.055, blushStr, 'rgba(222,126,124,0)');
-        softGlow(g, pxOf(0.56), pyOf(-0.18), W * 0.068, H * 0.055, blushStr, 'rgba(222,126,124,0)');
+        var blushStr = cfg.isFemale ? 'rgba(218,118,118,0.22)' : 'rgba(198,112,102,0.14)';
+        softGlow(g, pxOf(-0.56), pyOf(-0.18), W * 0.072, H * 0.058, blushStr, 'rgba(218,118,118,0)');
+        softGlow(g, pxOf(0.56), pyOf(-0.18), W * 0.072, H * 0.058, blushStr, 'rgba(218,118,118,0)');
 
-        // Gentle specular skin zones in roughness map (nose, forehead, cheekbones)
-        softGlow(gr, W * 0.5, pyOf(-0.14), W * 0.028, H * 0.11, 'rgb(106,106,106)', 'rgba(172,172,172,0)');
-        softGlow(gr, W * 0.5, pyOf(0.42), W * 0.10, H * 0.07, 'rgb(126,126,126)', 'rgba(172,172,172,0)');
+        for (var fr = 0; fr < 95; fr++) {
+          var fPhi = (rand() * 2 - 1) * 0.62;
+          var fY = -0.08 - rand() * 0.16;
+          if (Math.abs(fPhi) > 0.14 && Math.abs(fPhi) < 0.25) continue;
+          g.fillStyle = rgbaCol(baseCol, 0.78, 0.66, 0.58, 0.14 + rand() * 0.16);
+          g.beginPath();
+          g.arc(pxOf(fPhi), pyOf(fY), 0.9 + rand() * 1.1, 0, Math.PI * 2);
+          g.fill();
+        }
 
-        // --- B. Refined Portrait Contour Shading (Clean & Subtle, No Dark Smudges) ---
-        var shadeSoft = rgbaCol(baseCol, 0.74, 0.65, 0.62, 0.24);
-        var shadeDeep = rgbaCol(baseCol, 0.56, 0.45, 0.43, 0.34);
+        softGlow(gr, W * 0.5, pyOf(-0.14), W * 0.026, H * 0.11, 'rgb(96,96,96)', 'rgba(162,162,162,0)');
+        softGlow(gr, W * 0.5, pyOf(0.42), W * 0.11, H * 0.07, 'rgb(112,112,112)', 'rgba(162,162,162,0)');
+        softGlow(gr, pxOf(-0.56), pyOf(-0.14), W * 0.045, H * 0.035, 'rgb(118,118,118)', 'rgba(162,162,162,0)');
+        softGlow(gr, pxOf(0.56), pyOf(-0.14), W * 0.045, H * 0.035, 'rgb(118,118,118)', 'rgba(162,162,162,0)');
+
+        var shadeSoft = rgbaCol(baseCol, 0.72, 0.61, 0.58, 0.28);
+        var shadeDeep = rgbaCol(baseCol, 0.52, 0.40, 0.39, 0.42);
 
         [-1, 1].forEach(function (s) {
-          // Soft eye-socket upper hollow
-          softGlow(g, pxOf(s * 0.36), pyOf(0.11), W * 0.052, H * 0.032, shadeSoft, 'rgba(0,0,0,0)');
-          // Clean nose-side planes (defines nose bridge crisply at gameplay distance!)
+          softGlow(g, pxOf(s * 0.365), pyOf(0.045), W * 0.048, H * 0.036, shadeDeep, 'rgba(0,0,0,0)');
+          softGlow(g, pxOf(s * 0.22), pyOf(0.04), W * 0.016, H * 0.014, 'rgba(180,92,92,0.34)', 'rgba(0,0,0,0)');
           softGlow(g, pxOf(s * 0.125), pyOf(-0.11), W * 0.022, H * 0.088, shadeSoft, 'rgba(0,0,0,0)');
-          // Subtle jaw/cheek contour along sides of face
-          softGlow(g, pxOf(s * 0.68), pyOf(-0.46), W * 0.065, H * 0.085, shadeSoft, 'rgba(0,0,0,0)');
+          g.save();
+          g.strokeStyle = rgbaCol(baseCol, 0.72, 0.58, 0.56, 0.22);
+          g.lineWidth = 3.2;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.moveTo(pxOf(s * 0.155), pyOf(-0.30));
+          g.quadraticCurveTo(pxOf(s * 0.23), pyOf(-0.44), pxOf(s * 0.27), pyOf(-0.58));
+          g.stroke();
+          g.restore();
+          softGlow(g, pxOf(s * 0.68), pyOf(-0.46), W * 0.068, H * 0.085, shadeSoft, 'rgba(0,0,0,0)');
         });
 
-        // Under-nose shadow + Realistic Small Nostrils
-        softGlow(g, W * 0.5, pyOf(-0.33), W * 0.038, H * 0.018, shadeDeep, 'rgba(0,0,0,0)');
+        softGlow(g, W * 0.5, pyOf(-0.33), W * 0.040, H * 0.018, shadeDeep, 'rgba(0,0,0,0)');
         [-1, 1].forEach(function (s) {
           g.save();
-          g.translate(pxOf(s * 0.095), pyOf(-0.312));
+          g.translate(pxOf(s * 0.092), pyOf(-0.312));
           g.rotate(s * -0.22);
-          g.fillStyle = rgbaCol(baseCol, 0.28, 0.18, 0.17, 0.80);
+          g.fillStyle = rgbaCol(baseCol, 0.24, 0.14, 0.14, 0.88);
           g.beginPath();
           g.ellipse(0, 0, W * 0.010, H * 0.0055, 0, 0, Math.PI * 2);
           g.fill();
           g.restore();
 
-          gb.save();
-          gb.translate(pxOf(s * 0.095), pyOf(-0.312));
-          gb.fillStyle = 'rgb(42,42,42)';
-          gb.beginPath();
-          gb.ellipse(0, 0, W * 0.011, H * 0.0065, 0, 0, Math.PI * 2);
-          gb.fill();
-          gb.restore();
+          gh.save();
+          gh.translate(pxOf(s * 0.092), pyOf(-0.312));
+          gh.fillStyle = 'rgb(28,28,28)';
+          gh.beginPath();
+          gh.ellipse(0, 0, W * 0.011, H * 0.0065, 0, 0, Math.PI * 2);
+          gh.fill();
+          gh.restore();
         });
 
-        // Philtrum & subtle under-lip chin shadow
         softGlow(g, W * 0.5, pyOf(-0.415), W * 0.011, H * 0.026, shadeSoft, 'rgba(0,0,0,0)');
         softGlow(g, W * 0.5, pyOf(-0.68), W * 0.044, H * 0.022, shadeDeep, 'rgba(0,0,0,0)');
 
-        // Subtle realistic skin micro-grain
-        for (var p = 0; p < 2400; p++) {
-          var rx = (0.22 + rand() * 0.56) * W;
-          var ry = (0.18 + rand() * 0.74) * H;
-          gb.fillStyle = rand() < 0.5 ? 'rgb(116,116,116)' : 'rgb(140,140,140)';
-          gb.fillRect(rx, ry, 2, 2);
+        for (var p = 0; p < 5500; p++) {
+          var rx = (0.24 + rand() * 0.52) * W;
+          var ry = (0.20 + rand() * 0.72) * H;
+          var isTZone = Math.abs(rx - W * 0.5) < W * 0.16 && ry > H * 0.28 && ry < H * 0.65;
+          var poreDepth = isTZone ? (98 + Math.floor(rand() * 20)) : (114 + Math.floor(rand() * 14));
+          gh.fillStyle = 'rgb(' + poreDepth + ',' + poreDepth + ',' + poreDepth + ')';
+          gh.beginPath();
+          gh.arc(rx, ry, isTZone ? 1.15 : 0.85, 0, Math.PI * 2);
+          gh.fill();
+        }
+        for (var fl = 0; fl < 4; fl++) {
+          var ly = pyOf(0.38 + fl * 0.055);
+          gh.strokeStyle = 'rgba(92,92,92,0.45)';
+          gh.lineWidth = 1.6;
+          gh.beginPath();
+          gh.moveTo(pxOf(-0.36), ly);
+          gh.quadraticCurveTo(W * 0.5, ly - 5, pxOf(0.36), ly);
+          gh.stroke();
         }
 
-        // --- C. Realistic Light Stubble for Jason / Male Characters ---
         if (cfg.stubble > 0) {
-          softGlow(g, W * 0.5, pyOf(-0.76), W * 0.14, H * 0.15, rgbaCol(baseCol, 0.62, 0.58, 0.57, 0.20 * cfg.stubble), 'rgba(0,0,0,0)');
-          softGlow(g, W * 0.5, pyOf(-0.43), W * 0.056, H * 0.024, rgbaCol(baseCol, 0.62, 0.58, 0.57, 0.22 * cfg.stubble), 'rgba(0,0,0,0)');
-          var folCount = Math.floor(1900 * cfg.stubble);
+          softGlow(g, W * 0.5, pyOf(-0.76), W * 0.145, H * 0.155, rgbaCol(baseCol, 0.60, 0.56, 0.57, 0.24 * cfg.stubble), 'rgba(0,0,0,0)');
+          softGlow(g, W * 0.5, pyOf(-0.43), W * 0.058, H * 0.025, rgbaCol(baseCol, 0.60, 0.56, 0.57, 0.25 * cfg.stubble), 'rgba(0,0,0,0)');
+          var folCount = Math.floor(2800 * cfg.stubble);
           for (var f = 0; f < folCount; f++) {
-            var a = (rand() * 2 - 1) * 1.12;
+            var a = (rand() * 2 - 1) * 1.14;
             var yy = -0.37 - rand() * 0.58;
             if (Math.abs(a) < 0.23 && yy > -0.62 && yy < -0.46) continue;
             var inMoustache = (Math.abs(a) < 0.28 && yy > -0.47 && yy < -0.37);
             var inChinJaw = (yy < -0.60 && Math.abs(a) < 0.98);
-            var inSide = (Math.abs(a) > 0.72 && Math.abs(a) < 1.12 && yy > -0.72 && yy < -0.14);
+            var inSide = (Math.abs(a) > 0.72 && Math.abs(a) < 1.14 && yy > -0.72 && yy < -0.14);
             if (!inMoustache && !inChinJaw && !inSide && rand() > 0.18) continue;
-            g.fillStyle = 'rgba(42,32,26,' + (0.16 + rand() * 0.20) + ')';
-            g.fillRect(pxOf(a), pyOf(yy), 1.5, 2.5);
-            gb.fillStyle = 'rgb(148,148,148)';
-            gb.fillRect(pxOf(a), pyOf(yy), 1.5, 2.2);
+            g.fillStyle = 'rgba(38,28,22,' + (0.18 + rand() * 0.24) + ')';
+            g.fillRect(pxOf(a), pyOf(yy), 1.6, 2.8);
+            gh.fillStyle = 'rgb(168,168,168)';
+            gh.fillRect(pxOf(a), pyOf(yy), 1.6, 2.5);
           }
         }
 
-        // --- D. Crisp, Anatomically Spaced Human Eyes (Centered at y = +0.04, phi = +/- 0.37) ---
         [-1, 1].forEach(function (side) {
-          var ecx = pxOf(side * 0.37);
-          var ecy = pyOf(0.04);
-          var ew = W * 0.036; // True human eye half-width (leaves clean 1-eye-width bridge between eyes!)
-          var eh = H * (cfg.isFemale ? 0.0185 : 0.0158);
+          var ecx = pxOf(side * 0.365);
+          var ecy = pyOf(0.045);
+          var ew = W * 0.036;
+          var eh = H * 0.017;
 
-          // Delicate upper eyelid crease (double eyelid fold)
           g.save();
-          g.strokeStyle = rgbaCol(baseCol, 0.52, 0.40, 0.38, 0.55);
-          g.lineWidth = 2.2;
+          g.strokeStyle = rgbaCol(baseCol, 0.48, 0.36, 0.35, 0.52);
+          g.lineWidth = 2.4;
           g.lineCap = 'round';
           g.beginPath();
-          g.moveTo(ecx - side * ew * 0.88, ecy - eh * 0.60);
-          g.quadraticCurveTo(ecx, ecy - eh * 2.05, ecx + side * ew * 1.02, ecy - eh * 0.48);
+          g.moveTo(ecx - side * ew * 0.85, ecy - eh * 0.95);
+          g.quadraticCurveTo(ecx, ecy - eh * 2.25, ecx + side * ew * 1.02, ecy - eh * 0.75);
           g.stroke();
           g.restore();
 
-          // Almond eye contour
-          function traceEye(ctx) {
-            var innerX = ecx - side * ew;
-            var outerX = ecx + side * ew;
-            var innerY = ecy + eh * 0.16;
-            var outerY = ecy - eh * 0.08;
-            ctx.beginPath();
-            ctx.moveTo(innerX, innerY);
-            ctx.bezierCurveTo(ecx - side * ew * 0.35, ecy - eh * 1.32, ecx + side * ew * 0.40, ecy - eh * 1.28, outerX, outerY);
-            ctx.bezierCurveTo(ecx + side * ew * 0.40, ecy + eh * 1.10, ecx - side * ew * 0.35, ecy + eh * 1.14, innerX, innerY);
-            ctx.closePath();
-          }
-
           g.save();
-          traceEye(g);
-          g.clip();
-
-          // Clean realistic sclera
-          var sclGrad = g.createLinearGradient(ecx, ecy - eh, ecx, ecy + eh);
-          sclGrad.addColorStop(0.0, '#cfc8c2');
-          sclGrad.addColorStop(0.28, '#f7f4ef');
-          sclGrad.addColorStop(0.80, '#f3eee8');
-          sclGrad.addColorStop(1.0, '#e0d2cc');
-          g.fillStyle = sclGrad;
-          g.fillRect(ecx - ew * 1.2, ecy - eh * 1.4, ew * 2.4, eh * 2.8);
-
-          // Subtle pink inner tear duct
-          softGlow(g, ecx - side * ew * 0.88, ecy + eh * 0.14, ew * 0.25, eh * 0.48, 'rgba(212,126,126,0.85)', 'rgba(212,126,126,0)');
-
-          // Iris (proportionally realistic — ~46% of eye width)
-          var irisR = eh * 0.94;
-          var irisGrad = g.createRadialGradient(ecx, ecy, irisR * 0.18, ecx, ecy, irisR);
-          irisGrad.addColorStop(0.0, '#070709');
-          irisGrad.addColorStop(0.35, '#0b0b10');
-          irisGrad.addColorStop(0.42, cfg.irisInner);
-          irisGrad.addColorStop(0.82, cfg.irisOuter);
-          irisGrad.addColorStop(0.95, '#19171e');
-          irisGrad.addColorStop(1.0, 'rgba(28,26,32,0.15)');
-          g.fillStyle = irisGrad;
-          g.beginPath();
-          g.arc(ecx, ecy, irisR, 0, Math.PI * 2);
-          g.fill();
-
-          // Iris fibers
-          g.save();
-          g.translate(ecx, ecy);
-          for (var sp = 0; sp < 30; sp++) {
-            g.rotate((Math.PI * 2) / 30);
-            g.strokeStyle = sp % 2 === 0 ? 'rgba(255,255,255,0.20)' : 'rgba(0,0,0,0.22)';
-            g.lineWidth = 0.9;
-            g.beginPath();
-            g.moveTo(irisR * 0.38, 0);
-            g.lineTo(irisR * 0.88, 0);
-            g.stroke();
-          }
-          g.restore();
-
-          // Pupil
-          g.fillStyle = '#060709';
-          g.beginPath();
-          g.arc(ecx, ecy, irisR * 0.37, 0, Math.PI * 2);
-          g.fill();
-
-          // Upper lid shadow over top of eyeball
-          var lidSh = g.createLinearGradient(ecx, ecy - eh * 1.1, ecx, ecy + eh * 0.2);
-          lidSh.addColorStop(0.0, 'rgba(18,12,16,0.48)');
-          lidSh.addColorStop(0.55, 'rgba(18,12,16,0.10)');
-          lidSh.addColorStop(1.0, 'rgba(18,12,16,0)');
-          g.fillStyle = lidSh;
-          g.fillRect(ecx - ew * 1.2, ecy - eh * 1.2, ew * 2.4, eh * 1.5);
-
-          // Crisp twin specular catchlights
-          g.fillStyle = 'rgba(255,254,250,0.96)';
-          g.beginPath();
-          g.arc(ecx - irisR * 0.26, ecy - irisR * 0.25, irisR * 0.18, 0, Math.PI * 2);
-          g.fill();
-          g.fillStyle = 'rgba(255,255,255,0.55)';
-          g.beginPath();
-          g.arc(ecx + irisR * 0.24, ecy + irisR * 0.22, irisR * 0.08, 0, Math.PI * 2);
-          g.fill();
-          g.restore();
-
-          // Wet eye gloss on roughness map
-          gr.save();
-          traceEye(gr);
-          gr.fillStyle = 'rgb(16,16,16)';
-          gr.fill();
-          gr.restore();
-
-          // Crisp upper lash line (graceful subtle wing for Lucia, natural for Jason)
-          g.save();
-          g.strokeStyle = cfg.isFemale ? 'rgba(20,13,15,0.94)' : 'rgba(34,22,18,0.82)';
-          g.lineWidth = cfg.isFemale ? 3.8 : 2.8;
-          g.lineCap = 'round';
-          var iX = ecx - side * ew, oX = ecx + side * ew;
-          g.beginPath();
-          g.moveTo(iX, ecy + eh * 0.14);
-          g.bezierCurveTo(ecx - side * ew * 0.35, ecy - eh * 1.32, ecx + side * ew * 0.40, ecy - eh * 1.28, oX + side * (cfg.isFemale ? 3.5 : 0), ecy - eh * (cfg.isFemale ? 0.22 : 0.08));
-          g.stroke();
-
-          // Soft lower lash rim
-          g.strokeStyle = rgbaCol(baseCol, 0.46, 0.36, 0.35, 0.36);
-          g.lineWidth = 1.6;
-          g.beginPath();
-          g.moveTo(iX + side * 4, ecy + eh * 0.22);
-          g.bezierCurveTo(ecx - side * ew * 0.32, ecy + eh * 1.12, ecx + side * ew * 0.40, ecy + eh * 1.08, oX, ecy - eh * 0.04);
-          g.stroke();
-          g.restore();
-
-          // --- E. Feathered Hair-Stroke Eyebrows (Clean arch at y = +0.20) ---
-          g.save();
-          gb.save();
-          var browCount = cfg.isFemale ? 72 : 95;
+          gh.save();
+          var browCount = cfg.isFemale ? 84 : 112;
           for (var br = 0; br < browCount; br++) {
             var bt = br / browCount;
-            var bx = pxOf(side * (0.17 + bt * 0.42));
+            var bx = pxOf(side * (0.165 + bt * 0.43));
             var arch = Math.sin(Math.pow(bt, 0.78) * Math.PI);
             var byBase = pyOf(0.195 + arch * (cfg.isFemale ? 0.052 : 0.025) - bt * 0.015);
             var thick = (cfg.isFemale ? 0.010 : 0.017) * (1.0 - bt * 0.56) * H;
             var jitterY = (rand() - 0.5) * thick;
-            var len = (cfg.isFemale ? 7 : 9.5) * (1.0 - bt * 0.35);
+            var len = (cfg.isFemale ? 7.5 : 10.0) * (1.0 - bt * 0.35);
             var slope = (bt < 0.65 ? -0.26 : 0.34);
 
             g.strokeStyle = cfg.browColor;
-            g.globalAlpha = 0.48 + rand() * 0.42;
+            g.globalAlpha = 0.52 + rand() * 0.42;
             g.lineWidth = 1.2 + rand() * 0.9;
             g.beginPath();
             g.moveTo(bx, byBase + jitterY);
             g.lineTo(bx + side * len, byBase + jitterY + len * slope);
             g.stroke();
 
-            gb.strokeStyle = 'rgb(164,164,164)';
-            gb.lineWidth = 1.4;
-            gb.beginPath();
-            gb.moveTo(bx, byBase + jitterY);
-            gb.lineTo(bx + side * len, byBase + jitterY + len * slope);
-            gb.stroke();
+            gh.strokeStyle = 'rgb(176,176,176)';
+            gh.lineWidth = 1.5;
+            gh.beginPath();
+            gh.moveTo(bx, byBase + jitterY);
+            gh.lineTo(bx + side * len, byBase + jitterY + len * slope);
+            gh.stroke();
           }
-          g.restore(); gb.restore();
+          g.restore(); gh.restore();
         });
 
-        // --- F. Natural Shaded Human Lips (Centered at y = -0.54) ---
         var mcx = W * 0.5;
         var mcy = pyOf(-0.54);
         var mw = W * (cfg.isFemale ? 0.048 : 0.052);
         var uH = H * (cfg.isFemale ? 0.019 : 0.014);
         var lH = H * (cfg.isFemale ? 0.025 : 0.019);
 
-        // Harmonize lip colors gently with character skin tone
         var lipU = baseCol.clone().lerp(new THREE.Color(cfg.lipUpper), cfg.isFemale ? 0.78 : 0.58);
         var lipL = baseCol.clone().lerp(new THREE.Color(cfg.lipLower), cfg.isFemale ? 0.76 : 0.54);
         var lipD = baseCol.clone().lerp(new THREE.Color(cfg.lipDark), 0.72);
 
         softGlow(g, mcx, mcy, mw * 1.15, (uH + lH) * 0.95, rgbaCol(lipL, 1, 1, 1, 0.32), 'rgba(0,0,0,0)');
 
-        // Upper lip with Cupid's bow
         g.save();
         g.beginPath();
         g.moveTo(mcx - mw, mcy);
@@ -935,7 +1062,6 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         g.fill();
         g.restore();
 
-        // Lower lip
         g.save();
         g.beginPath();
         g.moveTo(mcx - mw * 0.96, mcy);
@@ -949,15 +1075,22 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         g.fillStyle = lGrad;
         g.fill();
         g.clip();
-        softGlow(g, mcx, mcy + lH * 0.44, mw * 0.46, lH * 0.36, 'rgba(255,242,244,' + (cfg.isFemale ? 0.34 : 0.18) + ')', 'rgba(255,242,244,0)');
+        softGlow(g, mcx, mcy + lH * 0.44, mw * 0.46, lH * 0.36, 'rgba(255,242,244,' + (cfg.isFemale ? 0.36 : 0.18) + ')', 'rgba(255,242,244,0)');
         g.restore();
 
-        // Satin lip sheen in roughness map
-        softGlow(gr, mcx, mcy + lH * 0.2, mw * 0.92, lH * 0.85, cfg.isFemale ? 'rgb(64,64,64)' : 'rgb(108,108,108)', 'rgba(172,172,172,0)');
+        for (var lc = -14; lc <= 14; lc++) {
+          var lx = mcx + (lc / 15) * mw * 0.85;
+          gh.strokeStyle = 'rgba(84,84,84,0.5)';
+          gh.lineWidth = 1.1;
+          gh.beginPath();
+          gh.moveTo(lx, mcy - uH * 0.65);
+          gh.lineTo(lx + (rand() - 0.5) * 2, mcy + lH * 0.95);
+          gh.stroke();
+        }
+        softGlow(gr, mcx, mcy + lH * 0.2, mw * 0.92, lH * 0.85, cfg.isFemale ? 'rgb(58,58,58)' : 'rgb(102,102,102)', 'rgba(162,162,162,0)');
 
-        // Clean mouth line
         g.save();
-        g.strokeStyle = rgbaCol(lipD, 0.62, 0.48, 0.48, 0.82);
+        g.strokeStyle = rgbaCol(lipD, 0.60, 0.46, 0.46, 0.85);
         g.lineWidth = 2.2;
         g.lineCap = 'round';
         g.beginPath();
@@ -966,13 +1099,22 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         g.stroke();
         g.restore();
 
-        // --- G. Clean Scalp Undercoat ONLY Under the 3D Hair Shell (ZERO forehead stripes!) ---
         g.save();
         g.fillStyle = cfg.hairColor;
-        // High crown undercoat (y > 0.72) & back of head (u < 0.25 or u > 0.75) so scalp never peeks through
         g.fillRect(0, 0, W, pyOf(0.72));
         g.fillRect(0, 0, W * 0.25, pyOf(-0.32));
         g.fillRect(W * 0.75, 0, W * 0.25, pyOf(-0.32));
+        for (var bh = 0; bh < 160; bh++) {
+          var bPhi = (rand() * 2 - 1) * 1.45;
+          var bY = 0.68 + rand() * 0.08 - 0.18 * smoothstep(0.6, 1.45, Math.abs(bPhi));
+          g.strokeStyle = cfg.hairColor;
+          g.globalAlpha = 0.25 + rand() * 0.35;
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.moveTo(pxOf(bPhi), pyOf(bY));
+          g.lineTo(pxOf(bPhi + (rand() - 0.5) * 0.04), pyOf(bY - 0.035));
+          g.stroke();
+        }
         g.restore();
 
         var diffTex = new THREE.CanvasTexture(diffC);
@@ -980,105 +1122,96 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         if (R && R.capabilities && R.capabilities.getMaxAnisotropy) {
           diffTex.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy());
         }
-        var bumpTex = new THREE.CanvasTexture(bumpC);
+        var normalTex = heightCanvasToNormalTexture(heightC, 2.8);
         var roughTex = new THREE.CanvasTexture(roughC);
 
-        var pack = { map: diffTex, bumpMap: bumpTex, roughnessMap: roughTex, baseCol: baseCol };
+        var pack = { map: diffTex, normalMap: normalTex, roughnessMap: roughTex, baseCol: baseCol };
         portraitPackCache[cacheKey] = pack;
         return pack;
       }
 
-      // Smooth brushed hair-strand diffuse & bump texture for sculpted 3D hair shell
       var hairTexCache = {};
       function getHairTextures(hexColor) {
         if (hairTexCache[hexColor]) return hairTexCache[hexColor];
         var c = document.createElement('canvas'); c.width = 256; c.height = 256;
         var g = c.getContext('2d');
-        var bc = document.createElement('canvas'); bc.width = 256; bc.height = 256;
-        var gb = bc.getContext('2d');
+        var hc = document.createElement('canvas'); hc.width = 256; hc.height = 256;
+        var gh = hc.getContext('2d');
 
         var baseCol = new THREE.Color(hexColor);
         g.fillStyle = '#' + baseCol.getHexString();
         g.fillRect(0, 0, 256, 256);
-        gb.fillStyle = 'rgb(128,128,128)';
-        gb.fillRect(0, 0, 256, 256);
+        gh.fillStyle = 'rgb(128,128,128)';
+        gh.fillRect(0, 0, 256, 256);
 
         var rand = mulberry32(baseCol.getHex() ^ 0x55AA);
-        for (var i = 0; i < 420; i++) {
+        for (var i = 0; i < 520; i++) {
           var x = rand() * 256;
-          var bright = rand() > 0.48;
-          g.strokeStyle = bright ? 'rgba(255,236,216,0.11)' : 'rgba(8,5,4,0.22)';
-          g.lineWidth = 0.9 + rand() * 1.4;
+          var bright = rand() > 0.46;
+          g.strokeStyle = bright ? 'rgba(255,238,220,0.14)' : 'rgba(6,4,3,0.24)';
+          g.lineWidth = 0.8 + rand() * 1.4;
           g.beginPath();
           g.moveTo(x, 0);
           g.bezierCurveTo(x + (rand() - 0.5) * 10, 85, x + (rand() - 0.5) * 10, 170, x, 256);
           g.stroke();
 
-          gb.strokeStyle = bright ? 'rgb(172,172,172)' : 'rgb(88,88,88)';
-          gb.lineWidth = 1.1 + rand() * 1.3;
-          gb.beginPath();
-          gb.moveTo(x, 0);
-          gb.lineTo(x + (rand() - 0.5) * 6, 256);
-          gb.stroke();
+          gh.strokeStyle = bright ? 'rgb(186,186,186)' : 'rgb(74,74,74)';
+          gh.lineWidth = 1.0 + rand() * 1.3;
+          gh.beginPath();
+          gh.moveTo(x, 0);
+          gh.lineTo(x + (rand() - 0.5) * 6, 256);
+          gh.stroke();
         }
         var map = new THREE.CanvasTexture(c); setTexSRGB(map);
         map.wrapS = map.wrapT = THREE.RepeatWrapping;
-        var bump = new THREE.CanvasTexture(bc);
-        bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
-        hairTexCache[hexColor] = { map: map, bumpMap: bump };
+        var normalMap = heightCanvasToNormalTexture(hc, 2.4);
+        normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping;
+        hairTexCache[hexColor] = { map: map, normalMap: normalMap };
         return hairTexCache[hexColor];
       }
 
       var JASON_CFG = {
-        id: 'jason_vc',
-        seed: 198601,
-        isFemale: false,
-        irisOuter: '#2d5c78',
-        irisInner: '#7cb7cc',
-        browColor: '#3a271a',
-        lipUpper: '#b56c62',
-        lipLower: '#c88076',
-        lipDark: '#7e433c',
-        hairColor: '#3a271b',
-        stubble: 0.92
+        id: 'jason_vc', seed: 198601, isFemale: false,
+        irisOuter: '#285e7c', irisInner: '#7dc0d4',
+        browColor: '#3a271a', lipUpper: '#b56c62', lipLower: '#c88076', lipDark: '#7e433c',
+        hairColor: '#3a271b', stubble: 0.96
       };
-
       var LUCIA_CFG = {
-        id: 'lucia_vc',
-        seed: 198602,
-        isFemale: true,
-        irisOuter: '#422414',
-        irisInner: '#9e6234',
-        browColor: '#241611',
-        lipUpper: '#be5464',
-        lipLower: '#d46b7b',
-        lipDark: '#822e3c',
-        hairColor: '#211510',
-        stubble: 0.0
+        id: 'lucia_vc', seed: 198602, isFemale: true,
+        irisOuter: '#422212', irisInner: '#a86836',
+        browColor: '#241611', lipUpper: '#be5464', lipLower: '#d46b7b', lipDark: '#822e3c',
+        hairColor: '#211510', stubble: 0.0
       };
-
       var NPC_PRESETS = [
         { id: 'npc_1', seed: 101, isFemale: false, irisOuter: '#355c42', irisInner: '#7ca87d', browColor: '#483422', lipUpper: '#b27065', lipLower: '#c58378', lipDark: '#7a443c', hairColor: '#4a3523', stubble: 0.55 },
         { id: 'npc_2', seed: 202, isFemale: true,  irisOuter: '#3a2214', irisInner: '#7f4d2c', browColor: '#20140e', lipUpper: '#b44f60', lipLower: '#ca6474', lipDark: '#752938', hairColor: '#1f1410', stubble: 0.0 },
-        { id: 'npc_3', seed: 303, isFemale: false, irisOuter: '#261710', irisInner: '#5a3824', browColor: '#1c130e', lipUpper: '#995c54', lipLower: '#ad6d64', lipDark: '#63342e', hairColor: '#1a1310', stubble: 0.80 },
+        { id: 'npc_3', seed: 303, isFemale: false, irisOuter: '#261710', irisInner: '#5a3824', browColor: '#1c130e', lipUpper: '#995c54', lipLower: '#ad6d64', lipDark: '#63342e', hairColor: '#1a1310', stubble: 0.85 },
         { id: 'npc_4', seed: 404, isFemale: true,  irisOuter: '#326085', irisInner: '#7db4d6', browColor: '#5c4128', lipUpper: '#c86070', lipLower: '#db7686', lipDark: '#8a3746', hairColor: '#755030', stubble: 0.0 }
       ];
 
       function isSkinMaterial(mat) {
         if (!mat) return false;
         if (typeof skinCache !== 'undefined' && skinCache && skinCache.values) {
-          for (var m of skinCache.values()) {
-            if (m === mat) return true;
-          }
+          for (var m of skinCache.values()) { if (m === mat) return true; }
         }
         if (mat.color) {
           var r = mat.color.r, g = mat.color.g, b = mat.color.b;
-          if (r > 0.30 && r >= g * 0.94 && g >= b * 0.86 && (r - b) > 0.05 && (r - b) < 0.65) {
-            return true;
-          }
+          if (r > 0.30 && r >= g * 0.94 && g >= b * 0.86 && (r - b) > 0.05 && (r - b) < 0.65) return true;
         }
         return false;
       }
+
+      try {
+        if (typeof skinCache !== 'undefined' && skinCache && skinCache.values) {
+          var bNorm = getSharedBodySkinNormal();
+          for (var sm of skinCache.values()) {
+            sm.normalMap = bNorm;
+            sm.normalScale = new THREE.Vector2(0.32, 0.32);
+            sm.roughness = 0.56;
+            applySubsurfaceSkinShader(sm, 0.20);
+          }
+        }
+      } catch (e) {}
 
       function getMeshBoundsInGroup(mesh, invGroupMat) {
         if (!mesh.geometry) return null;
@@ -1100,8 +1233,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           if (obj.isMesh && !obj.userData.__vcAdded) {
             var b = getMeshBoundsInGroup(obj, invGroup);
             if (b) {
-              var sz = new THREE.Vector3();
-              var ct = new THREE.Vector3();
+              var sz = new THREE.Vector3(), ct = new THREE.Vector3();
               b.getSize(sz); b.getCenter(ct);
               meshes.push({ mesh: obj, box: b, size: sz, center: ct });
               totalBox.union(b);
@@ -1114,9 +1246,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var H = totalSize.y;
         if (H < 0.9 || H > 3.0) return null;
 
-        // 1. Identify Head mesh
-        var headItem = null;
-        var bestScore = -999;
+        var headItem = null, bestScore = -999;
         for (var i = 0; i < meshes.length; i++) {
           var it = meshes[i];
           var relY = (it.center.y - totalBox.min.y) / H;
@@ -1129,14 +1259,10 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           if (Math.abs(it.center.x) < H * 0.14) score += 12;
           if (maxDim > H * 0.085 && maxDim < H * 0.28 && minDim > H * 0.06) score += 15;
           if (it.size.y < H * 0.065) score -= 35;
-          if (score > bestScore) {
-            bestScore = score;
-            headItem = it;
-          }
+          if (score > bestScore) { bestScore = score; headItem = it; }
         }
         if (!headItem || bestScore < 20) return null;
 
-        // Sample the character's REAL body skin color so the new face matches arms/hands/legs seamlessly
         var bodySkinColor = null;
         if (headItem.mesh.material && headItem.mesh.material.color && isSkinMaterial(headItem.mesh.material)) {
           bodySkinColor = headItem.mesh.material.color.clone();
@@ -1149,9 +1275,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           }
         }
 
-        // 2. Detect forward direction (+Z or -Z) & hide EVERY legacy head/face/hair/bun mesh above the neck!
-        var zVotes = 0;
-        var oldHeadExtras = [];
+        var zVotes = 0, oldHeadExtras = [];
         var headR = Math.max(headItem.size.x, headItem.size.y, headItem.size.z) * 0.5;
         var headCutY = headItem.box.min.y - headItem.size.y * 0.08;
 
@@ -1161,22 +1285,18 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           var rY = (m.center.y - totalBox.min.y) / H;
           var mMax = Math.max(m.size.x, m.size.y, m.size.z);
           var dz = m.center.z - headItem.center.z;
-
           if (m.center.distanceTo(headItem.center) < headR * 2.0 && mMax < headR * 0.65 && Math.abs(dz) > headR * 0.30) {
             zVotes += dz > 0 ? 1 : -1;
           }
-          // Catch ALL old eyes, nose, mouth, hair caps, AND floating top hair buns cleanly!
           if (m.box.min.y >= headCutY && Math.abs(m.center.x - headItem.center.x) < H * 0.24) {
             oldHeadExtras.push(m.mesh);
           }
-          // Backup forward check using shoes
           if (rY < 0.12 && m.size.z > m.size.x * 1.15 && Math.abs(m.center.z) > 0.02) {
             zVotes += m.center.z > 0 ? 0.5 : -0.5;
           }
         }
         var fwdZ = zVotes < 0 ? -1 : 1;
 
-        // 3. Identify limbs for Vice City procedural actions
         var limbs = { leftArm: null, rightArm: null, leftLeg: null, rightLeg: null };
         for (var k = 0; k < meshes.length; k++) {
           var lm = meshes[k];
@@ -1202,10 +1322,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
 
         return {
           headMesh: headItem.mesh,
-          headSize: headItem.size,
-          headCenter: headItem.center,
           bodySkinColor: bodySkinColor,
-          totalBox: totalBox,
           height: H,
           fwdZ: fwdZ,
           oldHeadExtras: oldHeadExtras,
@@ -1229,7 +1346,6 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           ? JASON_CFG
           : (profile === 'lucia' ? LUCIA_CFG : NPC_PRESETS[Math.floor(Math.random() * NPC_PRESETS.length)]);
 
-        // Hide old primitive head & every legacy hair/bun/dot mesh via invisible material (preserves rig hierarchy!)
         headMesh.material = invisibleMat;
         headMesh.castShadow = false;
         headMesh.receiveShadow = false;
@@ -1244,7 +1360,6 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var localCenter = new THREE.Vector3();
         bb.getCenter(localCenter);
 
-        // True world-scale compensation relative to charGroup so head is NEVER squashed or oversized!
         charGroup.updateMatrixWorld(true);
         var hws = new THREE.Vector3(), cws = new THREE.Vector3();
         headMesh.getWorldScale(hws);
@@ -1252,31 +1367,34 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var relSx = Math.max(0.01, hws.x / Math.max(0.01, cws.x));
         var relSy = Math.max(0.01, hws.y / Math.max(0.01, cws.y));
         var relSz = Math.max(0.01, hws.z / Math.max(0.01, cws.z));
-
-        // Exact realistic adult human head half-height (~5.8% of total character height => 11.6% total head height)
         var targetHeadR = anat.height * (cfg.isFemale ? 0.056 : 0.059);
 
         var headRoot = new THREE.Group();
         headRoot.name = 'VC_RealisticHeadRoot';
         headRoot.userData.__vcAdded = true;
-        // Sit slightly higher (+0.12 local head radius) so chin clears the bandana & shows a clean human neck!
         headRoot.position.set(localCenter.x, localCenter.y + (targetHeadR * 0.16) / relSy, localCenter.z);
         headRoot.scale.set(targetHeadR / relSx, targetHeadR / relSy, targetHeadR / relSz);
         if (fwd < 0) headRoot.rotation.y = Math.PI;
         headMesh.add(headRoot);
 
-        // --- 1. Sculpted Anatomical Human Head + Auto-Matched 1024x1024 Portrait Maps ---
         var headGeo = getSculptedHeadGeometry(cfg.isFemale);
         var pack = getPortraitTexturePack(cfg, anat.bodySkinColor);
-        var headMat = new THREE.MeshStandardMaterial({
+        var SkinMatCtor = THREE.MeshPhysicalMaterial || THREE.MeshStandardMaterial;
+        var headMatOpts = {
           map: pack.map,
-          bumpMap: pack.bumpMap,
-          bumpScale: 0.012,
+          normalMap: pack.normalMap,
+          normalScale: new THREE.Vector2(0.55, 0.55),
           roughnessMap: pack.roughnessMap,
-          roughness: 1.0,
-          metalness: 0.02
-        });
-        if ('envMapIntensity' in headMat) headMat.envMapIntensity = 0.25;
+          roughness: 0.92,
+          metalness: 0.01
+        };
+        if (THREE.MeshPhysicalMaterial) {
+          headMatOpts.clearcoat = 0.14;
+          headMatOpts.clearcoatRoughness = 0.56;
+        }
+        var headMat = new SkinMatCtor(headMatOpts);
+        if ('envMapIntensity' in headMat) headMat.envMapIntensity = 0.42;
+        applySubsurfaceSkinShader(headMat, 0.25);
 
         var sculptedHead = new THREE.Mesh(headGeo, headMat);
         sculptedHead.userData.__vcAdded = true;
@@ -1284,25 +1402,30 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         sculptedHead.receiveShadow = true;
         headRoot.add(sculptedHead);
 
-        // --- 2. Clean Anatomical Neck (Matches Skin Tone Seamlessly) ---
         var skinToneCol = pack.baseCol.clone();
         var neckMat = new THREE.MeshStandardMaterial({
-          color: skinToneCol.clone().multiplyScalar(0.95),
-          roughness: 0.66,
+          color: skinToneCol.clone().multiplyScalar(0.96),
+          normalMap: getSharedBodySkinNormal(),
+          normalScale: new THREE.Vector2(0.35, 0.35),
+          roughness: 0.58,
           metalness: 0.01
         });
-        var neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.37, 0.72, 16), neckMat);
+        applySubsurfaceSkinShader(neckMat, 0.22);
+        var neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.38, 0.74, 20), neckMat);
         neckMesh.userData.__vcAdded = true;
         neckMesh.position.set(0, -1.06, -0.08);
         neckMesh.castShadow = true;
         neckMesh.receiveShadow = true;
         headRoot.add(neckMesh);
 
-        // --- 3. Realistic Human Ears (+ Gold Hoop Earrings for Lucia) ---
-        var earMat = new THREE.MeshStandardMaterial({ color: skinToneCol.clone().lerp(new THREE.Color(0xdc8878), 0.12), roughness: 0.62 });
-        var earInMat = new THREE.MeshStandardMaterial({ color: skinToneCol.clone().multiplyScalar(0.80), roughness: 0.72 });
+        var earMat = new THREE.MeshStandardMaterial({
+          color: skinToneCol.clone().lerp(new THREE.Color(0xde7868), 0.16),
+          roughness: 0.56
+        });
+        applySubsurfaceSkinShader(earMat, 0.36);
+        var earInMat = new THREE.MeshStandardMaterial({ color: skinToneCol.clone().multiplyScalar(0.76), roughness: 0.7 });
         var goldMat = cfg.id === 'lucia_vc'
-          ? new THREE.MeshStandardMaterial({ color: 0xf5cb69, metalness: 0.92, roughness: 0.16 })
+          ? new THREE.MeshStandardMaterial({ color: 0xf5cb69, metalness: 0.94, roughness: 0.14 })
           : null;
 
         [-1, 1].forEach(function (side) {
@@ -1312,12 +1435,19 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           earG.rotation.y = side * 0.24;
           earG.rotation.z = side * -0.06;
 
-          var outerEar = new THREE.Mesh(new THREE.SphereGeometry(0.20, 12, 10), earMat);
+          var outerEar = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), earMat);
           outerEar.userData.__vcAdded = true;
-          outerEar.scale.set(0.32, 1.16, 0.68);
+          outerEar.scale.set(0.30, 1.18, 0.68);
           earG.add(outerEar);
 
-          var concha = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), earInMat);
+          var helix = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.032, 8, 16, Math.PI * 1.45), earMat);
+          helix.userData.__vcAdded = true;
+          helix.rotation.y = Math.PI * 0.5;
+          helix.rotation.x = -0.3;
+          helix.position.set(side * 0.01, 0.02, -0.01);
+          earG.add(helix);
+
+          var concha = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), earInMat);
           concha.userData.__vcAdded = true;
           concha.scale.set(0.30, 0.84, 0.52);
           concha.position.set(side * 0.025, -0.02, 0.035);
@@ -1333,76 +1463,159 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           headRoot.add(earG);
         });
 
-        // --- 4. Natural Animated Blinking Eyelids (Conformal to Eye Sockets) ---
+        var eyeTex = getEyeballTexture(cfg.irisInner, cfg.irisOuter, cfg.seed);
+        var EyeMatCtor = THREE.MeshPhysicalMaterial || THREE.MeshStandardMaterial;
+        var eyeOpts = {
+          map: eyeTex,
+          roughness: 0.07,
+          metalness: 0.0
+        };
+        if (THREE.MeshPhysicalMaterial) {
+          eyeOpts.clearcoat = 1.0;
+          eyeOpts.clearcoatRoughness = 0.02;
+        }
+        var eyeMat = new EyeMatCtor(eyeOpts);
+        if ('envMapIntensity' in eyeMat) eyeMat.envMapIntensity = 1.35;
+
         var lidMat = new THREE.MeshStandardMaterial({
           color: skinToneCol.clone().multiplyScalar(0.92),
-          roughness: 0.62,
+          roughness: 0.58,
           metalness: 0.0
         });
-        var lids = [];
-
-        [-1, 1].forEach(function (side) {
-          var eyePt = evalHumanHeadPoint(side * 0.37, 0.04, cfg.isFemale);
-          var lid = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.12), lidMat);
-          lid.userData.__vcAdded = true;
-          lid.position.set(eyePt[0], eyePt[1] + 0.045, eyePt[2] + 0.025);
-          lid.rotation.y = side * 0.26;
-          lid.scale.y = 0.01;
-          lid.visible = false;
-          headRoot.add(lid);
-          lids.push({ mesh: lid, baseY: eyePt[1] + 0.045 });
+        applySubsurfaceSkinShader(lidMat, 0.22);
+        var lashMat = new THREE.MeshStandardMaterial({
+          color: cfg.isFemale ? 0x120b0d : 0x221612,
+          roughness: 0.5
         });
 
-        // --- 5. Talking Mouth Overlay (Hidden when silent, opens smoothly when speaking) ---
+        var eyePivots = [];
+        var upperLids = [];
+
+        [-1, 1].forEach(function (side) {
+          var eyeSocket = new THREE.Group();
+          eyeSocket.userData.__vcAdded = true;
+          eyeSocket.position.set(side * 0.232, 0.045, 0.592);
+          eyeSocket.rotation.y = side * 0.16;
+          eyeSocket.scale.set(1.06, 0.94, 1.0);
+          headRoot.add(eyeSocket);
+
+          var gazePivot = new THREE.Group();
+          gazePivot.userData.__vcAdded = true;
+          eyeSocket.add(gazePivot);
+
+          var eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.118, 28, 22), eyeMat);
+          eyeball.userData.__vcAdded = true;
+          eyeball.rotation.x = Math.PI * 0.5;
+          gazePivot.add(eyeball);
+          eyePivots.push(gazePivot);
+
+          var upperLidGroup = new THREE.Group();
+          upperLidGroup.userData.__vcAdded = true;
+          upperLidGroup.rotation.x = -0.38;
+          eyeSocket.add(upperLidGroup);
+
+          var upperCap = new THREE.Mesh(
+            new THREE.SphereGeometry(0.124, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.48),
+            lidMat
+          );
+          upperCap.userData.__vcAdded = true;
+          upperLidGroup.add(upperCap);
+
+          var lashArc = new THREE.Mesh(
+            new THREE.TorusGeometry(0.125, cfg.isFemale ? 0.0095 : 0.0065, 6, 18, Math.PI * 0.72),
+            lashMat
+          );
+          lashArc.userData.__vcAdded = true;
+          lashArc.rotation.x = Math.PI * 0.5;
+          lashArc.rotation.z = Math.PI * 0.14;
+          lashArc.position.y = 0.008;
+          upperLidGroup.add(lashArc);
+          upperLids.push(upperLidGroup);
+
+          var lowerCap = new THREE.Mesh(
+            new THREE.SphereGeometry(0.123, 22, 10, 0, Math.PI * 2, Math.PI * 0.58, Math.PI * 0.42),
+            lidMat
+          );
+          lowerCap.userData.__vcAdded = true;
+          lowerCap.rotation.x = 0.24;
+          eyeSocket.add(lowerCap);
+        });
+
         var mouthPt = evalHumanHeadPoint(0, -0.54, cfg.isFemale);
-        var mouthOpenMesh = new THREE.Mesh(new THREE.CircleGeometry(0.095, 14), new THREE.MeshBasicMaterial({ color: 0x260b0e }));
+        var mouthOpenMesh = new THREE.Mesh(new THREE.CircleGeometry(0.092, 16), new THREE.MeshBasicMaterial({ color: 0x22090c }));
         mouthOpenMesh.userData.__vcAdded = true;
-        mouthOpenMesh.position.set(0, mouthPt[1], mouthPt[2] + 0.015);
+        mouthOpenMesh.position.set(0, mouthPt[1], mouthPt[2] + 0.014);
         mouthOpenMesh.scale.set(1.22, 0.01, 1);
         mouthOpenMesh.visible = false;
         headRoot.add(mouthOpenMesh);
 
-        // --- 6. Seamless Skull-Fitted Sculpted 3D Hair Shell ---
         var hairStyle = profile === 'jason' ? 'jason' : (profile === 'lucia' ? 'lucia' : 'npc');
         var hTex = getHairTextures(cfg.hairColor);
-        var hairMat = new THREE.MeshStandardMaterial({
+        var HairMatCtor = THREE.MeshPhysicalMaterial || THREE.MeshStandardMaterial;
+        var hairOpts = {
           map: hTex.map,
-          bumpMap: hTex.bumpMap,
-          bumpScale: 0.018,
-          roughness: 0.64,
-          metalness: 0.05,
+          normalMap: hTex.normalMap,
+          normalScale: new THREE.Vector2(0.7, 0.7),
+          roughness: 0.46,
+          metalness: 0.04,
           side: THREE.DoubleSide
-        });
+        };
+        if (THREE.MeshPhysicalMaterial && typeof THREE.MeshPhysicalMaterial.prototype !== 'undefined') {
+          hairOpts.clearcoat = 0.16;
+          hairOpts.clearcoatRoughness = 0.42;
+        }
+        var hairMat = new HairMatCtor(hairOpts);
+
         var hairMesh = new THREE.Mesh(getSculptedHairGeometry(hairStyle), hairMat);
         hairMesh.userData.__vcAdded = true;
         hairMesh.castShadow = true;
         hairMesh.receiveShadow = true;
         headRoot.add(hairMesh);
 
-        // --- 7. 80s Vice City Aviator Sunglasses (Toggleable with B) ---
+        if (hairStyle === 'jason') {
+          for (var sl = -2; sl <= 2; sl++) {
+            var lock = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.56, 8), hairMat);
+            lock.userData.__vcAdded = true;
+            lock.position.set(sl * 0.14, 0.88 - Math.abs(sl) * 0.04, 0.46 - Math.abs(sl) * 0.06);
+            lock.rotation.set(0.85, sl * 0.12, -sl * 0.18);
+            lock.scale.set(1.0, 1.0, 0.45);
+            headRoot.add(lock);
+          }
+        } else if (hairStyle === 'lucia') {
+          [-1, 1].forEach(function (side) {
+            var wave = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.06, 1.25, 10), hairMat);
+            wave.userData.__vcAdded = true;
+            wave.position.set(side * 0.48, 0.05, 0.24);
+            wave.rotation.set(0.18, 0, side * 0.14);
+            wave.scale.set(0.75, 1.0, 1.25);
+            headRoot.add(wave);
+          });
+        }
+
         var shadesRig = new THREE.Group();
         shadesRig.userData.__vcAdded = true;
-        var frameMat = new THREE.MeshStandardMaterial({ color: 0xf4cb6e, metalness: 0.92, roughness: 0.18 });
-        var lensMat = new THREE.MeshStandardMaterial({
+        var frameMat = new THREE.MeshStandardMaterial({ color: 0xf4cb6e, metalness: 0.94, roughness: 0.16 });
+        var lensMat = new THREE.MeshPhysicalMaterial({
           color: profile === 'lucia' ? 0x3b1538 : 0x132234,
           emissive: profile === 'lucia' ? 0x240720 : 0x061a24,
-          emissiveIntensity: 0.35,
+          emissiveIntensity: 0.30,
           metalness: 0.78,
-          roughness: 0.06,
+          roughness: 0.05,
+          clearcoat: 1.0,
           transparent: true,
-          opacity: 0.86
+          opacity: 0.84
         });
 
         [-1, 1].forEach(function (side) {
           var lens = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.23, 0.03), lensMat);
           lens.userData.__vcAdded = true;
-          lens.position.set(side * 0.24, 0.04, 0.82);
+          lens.position.set(side * 0.24, 0.04, 0.83);
           lens.rotation.y = side * 0.14;
           shadesRig.add(lens);
 
           var topBar = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.024, 0.038), frameMat);
           topBar.userData.__vcAdded = true;
-          topBar.position.set(side * 0.24, 0.16, 0.82);
+          topBar.position.set(side * 0.24, 0.16, 0.83);
           topBar.rotation.y = side * 0.14;
           shadesRig.add(topBar);
 
@@ -1413,7 +1626,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         });
         var bridgeBar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.024, 0.035), frameMat);
         bridgeBar.userData.__vcAdded = true;
-        bridgeBar.position.set(0, 0.14, 0.84);
+        bridgeBar.position.set(0, 0.14, 0.85);
         shadesRig.add(bridgeBar);
 
         shadesRig.visible = (profile === 'npc') ? (Math.random() < 0.24) : false;
@@ -1422,15 +1635,19 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var entry = {
           group: charGroup,
           profile: profile,
-          name: profile === 'jason' ? 'Jason' : (profile === 'lucia' ? 'Lucia' : 'Vice Local'),
+          name: profile === 'jason' ? 'Jason' : (profile === 'lucia' ? 'Lucia' : 'Neon Local'),
           anat: anat,
           headRoot: headRoot,
-          lids: lids,
+          eyePivots: eyePivots,
+          upperLids: upperLids,
           mouthOpenMesh: mouthOpenMesh,
           shadesRig: shadesRig,
           fwd: fwd,
           blinkTimer: 1.4 + Math.random() * 3.5,
           blinkState: 0,
+          saccadeTimer: 0.8 + Math.random() * 1.5,
+          gazeTargetX: 0,
+          gazeTargetY: 0,
           talkTimer: 0,
           emotion: 'neutral',
           emotionTimer: 0,
@@ -1478,7 +1695,68 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       }
 
       // -----------------------------------------------------------------------
-      // 4. VICE CITY INTERACTIVE WORLD PROPS & PHYSICS OBJECTS
+      // 5. DYNAMIC TIME-OF-DAY, COASTAL RAIN WEATHER & FACE RIM LIGHTING
+      // -----------------------------------------------------------------------
+      var SKY_PRESETS = [
+        { name: 'GOLDEN HOUR',   hemiCol: 0xffe6db, hemiGnd: 0x463f48, hemiInt: 1.02, sunCol: 0xffd7b0, sunInt: 2.05, fogCol: 0xc78d91, fogDen: 0.0026, exp: 1.12, rain: false },
+        { name: 'NEON MIDNIGHT', hemiCol: 0x485896, hemiGnd: 0x1a1228, hemiInt: 0.72, sunCol: 0x76b8ff, sunInt: 0.85, fogCol: 0x13162b, fogDen: 0.0042, exp: 1.08, rain: false },
+        { name: 'TROPICAL NOON', hemiCol: 0xe6f6ff, hemiGnd: 0x52524c, hemiInt: 1.15, sunCol: 0xfff8ea, sunInt: 2.35, fogCol: 0x99cce0, fogDen: 0.0018, exp: 1.05, rain: false },
+        { name: 'MONSOON DUSK',  hemiCol: 0x8fa6c9, hemiGnd: 0x262938, hemiInt: 0.88, sunCol: 0xc2d8ff, sunInt: 1.15, fogCol: 0x353b54, fogDen: 0.0052, exp: 1.04, rain: true }
+      ];
+      var skyIdx = 0;
+
+      var faceFillLight = new THREE.PointLight(0xffdfc8, 0.55, 8.5);
+      faceFillLight.userData.__vcProp = true;
+      scene.add(faceFillLight);
+
+      var rainCount = 700;
+      var rainGeo = new THREE.BufferGeometry();
+      var rainPos = new Float32Array(rainCount * 3);
+      for (var ri = 0; ri < rainCount; ri++) {
+        rainPos[ri * 3] = (Math.random() - 0.5) * 44;
+        rainPos[ri * 3 + 1] = Math.random() * 24;
+        rainPos[ri * 3 + 2] = (Math.random() - 0.5) * 44;
+      }
+      rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+      var rainPoints = new THREE.Points(
+        rainGeo,
+        new THREE.PointsMaterial({ color: 0xa6d8ff, size: 0.14, transparent: true, opacity: 0.55 })
+      );
+      rainPoints.userData.__vcProp = true;
+      rainPoints.visible = false;
+      scene.add(rainPoints);
+
+      function applySkyPreset(idx) {
+        var p = SKY_PRESETS[idx % SKY_PRESETS.length];
+        try {
+          if (typeof hemi !== 'undefined' && hemi) {
+            hemi.color.setHex(p.hemiCol);
+            hemi.groundColor.setHex(p.hemiGnd);
+            hemi.intensity = p.hemiInt;
+          }
+          if (typeof sun !== 'undefined' && sun) {
+            sun.color.setHex(p.sunCol);
+            sun.intensity = p.sunInt;
+          }
+          if (scene.fog) {
+            scene.fog.color.setHex(p.fogCol);
+            scene.fog.density = p.fogDen;
+          }
+          R.toneMappingExposure = p.exp;
+          rainPoints.visible = p.rain;
+          if (elEnvBadge) elEnvBadge.innerHTML = 'SKY: <span>' + p.name + '</span>';
+        } catch (e) {}
+      }
+
+      function cycleSkyPreset() {
+        skyIdx = (skyIdx + 1) % SKY_PRESETS.length;
+        applySkyPreset(skyIdx);
+        playSfx('cam');
+        showToast('WEATHER: ' + SKY_PRESETS[skyIdx].name, 'cyan');
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. INTERACTIVE WORLD PROPS, PICKUPS & PAYPHONE HUSTLE CONTRACTS
       // -----------------------------------------------------------------------
       var worldGroup = new THREE.Group();
       worldGroup.name = 'VC_InteractiveWorld';
@@ -1491,11 +1769,76 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       var worldSpawned = false;
       var groundY = 0;
 
+      var hustleState = {
+        active: false,
+        title: '',
+        target: new THREE.Vector3(),
+        timer: 0,
+        reward: 0,
+        beacon: null
+      };
+      var heatState = {
+        stars: 0,
+        coolTimer: 0
+      };
+
+      function ensureHustleBeacon() {
+        if (hustleState.beacon) return hustleState.beacon;
+        var g = new THREE.Group();
+        g.userData.__vcProp = true;
+        var beam = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.65, 0.95, 26, 16, 1, true),
+          new THREE.MeshBasicMaterial({ color: 0xffd268, transparent: true, opacity: 0.30, side: THREE.DoubleSide })
+        );
+        beam.position.y = 13;
+        var ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.4, 2.0, 24),
+          new THREE.MeshBasicMaterial({ color: 0x5ff4f8, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.08;
+        g.add(beam, ring);
+        g.visible = false;
+        worldGroup.add(g);
+        hustleState.beacon = g;
+        return g;
+      }
+
+      function startHustleContract(originPos) {
+        var bBoxes = getBuildingBoxes();
+        var tx = originPos.x, tz = originPos.z;
+        for (var i = 0; i < 50; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var dist = 28 + Math.random() * 44;
+          var cx = originPos.x + Math.cos(ang) * dist;
+          var cz = originPos.z + Math.sin(ang) * dist;
+          if (isSpotClear(cx, cz, bBoxes, [], 2)) {
+            tx = cx; tz = cz; break;
+          }
+        }
+        var names = ['NEON STASH DROP', 'PIER COURIER RUN', 'KEY WEST PICKUP', 'SYNTH BRIEFCASE'];
+        hustleState.active = true;
+        hustleState.title = names[Math.floor(Math.random() * names.length)];
+        hustleState.target.set(tx, groundY, tz);
+        hustleState.timer = 45;
+        hustleState.reward = 750 + Math.floor(Math.random() * 5) * 100;
+        var b = ensureHustleBeacon();
+        b.position.copy(hustleState.target);
+        b.visible = true;
+        elHustlePill.classList.add('active');
+        showToast('HUSTLE STARTED: ' + hustleState.title, 'gold');
+      }
+
+      function addHeat(amount) {
+        heatState.stars = Math.min(3, heatState.stars + amount);
+        heatState.coolTimer = 14;
+      }
+
       function getBuildingBoxes() {
         var boxes = [];
         scene.children.forEach(function (obj) {
           if (obj === worldGroup || obj === jasonMesh || obj === luciaMesh) return;
-          if (obj.isLight || obj.isCamera) return;
+          if (obj.isLight || obj.isCamera || obj.isPoints) return;
           obj.traverse(function (m) {
             if (!m.isMesh || (m.userData && m.userData.__vcProp)) return;
             var b = new THREE.Box3().setFromObject(m);
@@ -1527,12 +1870,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       function makeRing(colorHex, radius) {
         var ring = new THREE.Mesh(
           new THREE.RingGeometry(radius * 0.72, radius, 24),
-          new THREE.MeshBasicMaterial({
-            color: colorHex,
-            side: THREE.DoubleSide,
-            transparent: true,
-            opacity: 0.62
-          })
+          new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.62 })
         );
         ring.rotation.x = -Math.PI / 2;
         ring.position.y = 0.04;
@@ -1541,324 +1879,101 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
 
       function createATM(x, z, rotY) {
         var g = new THREE.Group();
-        g.position.set(x, groundY, z);
-        g.rotation.y = rotY;
-        g.userData.__vcProp = true;
-
-        var bodyMat = new THREE.MeshStandardMaterial({ color: 0x1a2233, roughness: 0.35, metalness: 0.65 });
-        var trimMat = new THREE.MeshStandardMaterial({ color: 0x58e8ec, emissive: 0x24a5b5, emissiveIntensity: 0.7, roughness: 0.2 });
-        var scrMat = new THREE.MeshStandardMaterial({ color: 0x62f2c8, emissive: 0x2ad9a5, emissiveIntensity: 1.0, roughness: 0.15 });
-
-        var body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.05, 0.72), bodyMat);
-        body.position.y = 1.025; body.castShadow = true; body.receiveShadow = true;
-        g.add(body);
-
-        var header = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.24, 0.76), trimMat);
-        header.position.y = 1.96;
-        g.add(header);
-
-        var screen = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.42, 0.05), scrMat);
-        screen.position.set(0, 1.44, 0.35);
-        g.add(screen);
-
-        var keypad = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.16, 0.18), new THREE.MeshStandardMaterial({ color: 0x9aa4b4, metalness: 0.8, roughness: 0.25 }));
-        keypad.position.set(0, 1.04, 0.38);
-        keypad.rotation.x = 0.35;
-        g.add(keypad);
-
+        g.position.set(x, groundY, z); g.rotation.y = rotY; g.userData.__vcProp = true;
+        var body = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.05, 0.72), new THREE.MeshStandardMaterial({ color: 0x1a2233, roughness: 0.35, metalness: 0.65 }));
+        body.position.y = 1.025; body.castShadow = true; body.receiveShadow = true; g.add(body);
+        var header = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.24, 0.76), new THREE.MeshStandardMaterial({ color: 0x58e8ec, emissive: 0x24a5b5, emissiveIntensity: 0.7 }));
+        header.position.y = 1.96; g.add(header);
+        var screen = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.42, 0.05), new THREE.MeshStandardMaterial({ color: 0x62f2c8, emissive: 0x2ad9a5, emissiveIntensity: 1.0 }));
+        screen.position.set(0, 1.44, 0.35); g.add(screen);
         var led = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), new THREE.MeshBasicMaterial({ color: 0x4dff9b }));
-        led.position.set(0.34, 1.66, 0.37);
-        g.add(led);
-
-        var ring = makeRing(0x4dff9b, 1.25);
-        g.add(ring);
+        led.position.set(0.34, 1.66, 0.37); g.add(led);
+        var ring = makeRing(0x4dff9b, 1.25); g.add(ring);
         worldGroup.add(g);
-
-        interactables.push({
-          type: 'atm',
-          label: 'Use Vice Bank ATM (+250 Cash)',
-          group: g,
-          led: led,
-          ring: ring,
-          radius: 2.5,
-          cooldown: 0
-        });
+        interactables.push({ type: 'atm', label: 'Use Bank ATM (+250 Cash)', group: g, led: led, ring: ring, radius: 2.5, cooldown: 0 });
       }
 
       function createVendingMachine(x, z, rotY) {
         var g = new THREE.Group();
-        g.position.set(x, groundY, z);
-        g.rotation.y = rotY;
-        g.userData.__vcProp = true;
-
-        var shell = new THREE.Mesh(
-          new THREE.BoxGeometry(1.18, 2.25, 0.85),
-          new THREE.MeshStandardMaterial({ color: 0x165e39, roughness: 0.32, metalness: 0.42 })
-        );
-        shell.position.y = 1.125; shell.castShadow = true; shell.receiveShadow = true;
-        g.add(shell);
-
-        var front = new THREE.Mesh(
-          new THREE.BoxGeometry(0.86, 1.45, 0.06),
-          new THREE.MeshStandardMaterial({ color: 0x6dff8c, emissive: 0x26c758, emissiveIntensity: 0.85, roughness: 0.18 })
-        );
-        front.position.set(-0.08, 1.32, 0.42);
-        g.add(front);
-
-        var neonStripe = new THREE.Mesh(
-          new THREE.BoxGeometry(1.20, 0.14, 0.88),
-          new THREE.MeshStandardMaterial({ color: 0xff6fb5, emissive: 0xff4fa0, emissiveIntensity: 0.9 })
-        );
-        neonStripe.position.y = 2.18;
-        g.add(neonStripe);
-
-        var slot = new THREE.Mesh(
-          new THREE.BoxGeometry(0.70, 0.32, 0.10),
-          new THREE.MeshStandardMaterial({ color: 0x0b0d12, roughness: 0.8 })
-        );
-        slot.position.set(-0.08, 0.38, 0.41);
-        g.add(slot);
-
-        var ring = makeRing(0x6dff8c, 1.3);
-        g.add(ring);
+        g.position.set(x, groundY, z); g.rotation.y = rotY; g.userData.__vcProp = true;
+        var shell = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.25, 0.85), new THREE.MeshStandardMaterial({ color: 0x165e39, roughness: 0.32, metalness: 0.42 }));
+        shell.position.y = 1.125; shell.castShadow = true; g.add(shell);
+        var front = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.45, 0.06), new THREE.MeshStandardMaterial({ color: 0x6dff8c, emissive: 0x26c758, emissiveIntensity: 0.85 }));
+        front.position.set(-0.08, 1.32, 0.42); g.add(front);
+        var neon = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.14, 0.88), new THREE.MeshStandardMaterial({ color: 0xff6fb5, emissive: 0xff4fa0, emissiveIntensity: 0.9 }));
+        neon.position.y = 2.18; g.add(neon);
+        var ring = makeRing(0x6dff8c, 1.3); g.add(ring);
         worldGroup.add(g);
-
-        interactables.push({
-          type: 'vending',
-          label: 'Buy Sprunk Soda (+25 HP)',
-          group: g,
-          ring: ring,
-          radius: 2.6,
-          cooldown: 0,
-          shakeTimer: 0,
-          basePos: new THREE.Vector3(x, groundY, z)
-        });
+        interactables.push({ type: 'vending', label: 'Buy Sprunk Soda (+25 HP)', group: g, ring: ring, radius: 2.6, cooldown: 0, shakeTimer: 0, basePos: new THREE.Vector3(x, groundY, z) });
       }
 
       function createPayphone(x, z, rotY) {
         var g = new THREE.Group();
-        g.position.set(x, groundY, z);
-        g.rotation.y = rotY;
-        g.userData.__vcProp = true;
-
-        var metal = new THREE.MeshStandardMaterial({ color: 0x9aa9bc, metalness: 0.78, roughness: 0.25 });
-        var post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 2.25, 10), metal);
-        post.position.set(0, 1.125, -0.20); post.castShadow = true;
-        g.add(post);
-
-        var hood = new THREE.Mesh(
-          new THREE.BoxGeometry(0.92, 0.96, 0.72),
-          new THREE.MeshStandardMaterial({ color: 0x1a2844, roughness: 0.25, metalness: 0.3, transparent: true, opacity: 0.78 })
-        );
-        hood.position.set(0, 1.80, 0.08);
-        g.add(hood);
-
-        var neonTop = new THREE.Mesh(
-          new THREE.BoxGeometry(0.96, 0.16, 0.76),
-          new THREE.MeshStandardMaterial({ color: 0x5beff5, emissive: 0x35d6ea, emissiveIntensity: 1.0 })
-        );
-        neonTop.position.set(0, 2.30, 0.08);
-        g.add(neonTop);
-
-        var unit = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.50, 0.22), new THREE.MeshStandardMaterial({ color: 0x20242e, metalness: 0.6, roughness: 0.3 }));
-        unit.position.set(0, 1.48, 0.02);
-        g.add(unit);
-
-        var handset = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0x121318 }));
-        handset.position.set(-0.22, 1.50, 0.08);
-        g.add(handset);
-
-        var ring = makeRing(0x5beff5, 1.25);
-        g.add(ring);
+        g.position.set(x, groundY, z); g.rotation.y = rotY; g.userData.__vcProp = true;
+        var post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 2.25, 10), new THREE.MeshStandardMaterial({ color: 0x9aa9bc, metalness: 0.78, roughness: 0.25 }));
+        post.position.set(0, 1.125, -0.20); post.castShadow = true; g.add(post);
+        var hood = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.96, 0.72), new THREE.MeshStandardMaterial({ color: 0x1a2844, roughness: 0.25, transparent: true, opacity: 0.78 }));
+        hood.position.set(0, 1.80, 0.08); g.add(hood);
+        var neonTop = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.16, 0.76), new THREE.MeshStandardMaterial({ color: 0x5beff5, emissive: 0x35d6ea, emissiveIntensity: 1.0 }));
+        neonTop.position.set(0, 2.30, 0.08); g.add(neonTop);
+        var ring = makeRing(0x5beff5, 1.25); g.add(ring);
         worldGroup.add(g);
-
-        interactables.push({
-          type: 'payphone',
-          label: 'Answer Ringing Vice Payphone',
-          group: g,
-          handset: handset,
-          neonTop: neonTop,
-          ring: ring,
-          radius: 2.5,
-          cooldown: 0
-        });
+        interactables.push({ type: 'payphone', label: 'Answer Payphone (Hustle Contract)', group: g, neonTop: neonTop, ring: ring, radius: 2.5, cooldown: 0 });
       }
 
       function createBench(x, z, rotY) {
         var g = new THREE.Group();
-        g.position.set(x, groundY, z);
-        g.rotation.y = rotY;
-        g.userData.__vcProp = true;
-
-        var woodMat = new THREE.MeshStandardMaterial({ color: 0x8f5633, roughness: 0.72 });
-        var frameMat = new THREE.MeshStandardMaterial({ color: 0x2bb8c2, metalness: 0.55, roughness: 0.35 });
-
-        var seat = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.11, 0.62), woodMat);
-        seat.position.set(0, 0.52, 0); seat.castShadow = true; seat.receiveShadow = true;
-        g.add(seat);
-
-        var back = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.52, 0.10), woodMat);
-        back.position.set(0, 0.86, -0.28); back.rotation.x = -0.18; back.castShadow = true;
-        g.add(back);
-
-        [-0.86, 0.86].forEach(function (lx) {
-          var leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.52, 0.58), frameMat);
-          leg.position.set(lx, 0.26, 0);
-          g.add(leg);
-        });
-
-        var ring = makeRing(0xffc978, 1.55);
-        g.add(ring);
+        g.position.set(x, groundY, z); g.rotation.y = rotY; g.userData.__vcProp = true;
+        var wood = new THREE.MeshStandardMaterial({ color: 0x8f5633, roughness: 0.72 });
+        var seat = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.11, 0.62), wood);
+        seat.position.set(0, 0.52, 0); seat.castShadow = true; g.add(seat);
+        var back = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.52, 0.10), wood);
+        back.position.set(0, 0.86, -0.28); back.rotation.x = -0.18; g.add(back);
+        var ring = makeRing(0xffc978, 1.55); g.add(ring);
         worldGroup.add(g);
-
-        interactables.push({
-          type: 'bench',
-          label: 'Sit on Ocean Drive Bench (Rest & Heal)',
-          group: g,
-          ring: ring,
-          radius: 2.6,
-          cooldown: 0
-        });
+        interactables.push({ type: 'bench', label: 'Sit on Bench (Rest & Heal)', group: g, ring: ring, radius: 2.6, cooldown: 0 });
       }
 
       function createFoodCart(x, z, rotY) {
         var g = new THREE.Group();
-        g.position.set(x, groundY, z);
-        g.rotation.y = rotY;
-        g.userData.__vcProp = true;
-
-        var cart = new THREE.Mesh(
-          new THREE.BoxGeometry(1.75, 1.05, 0.92),
-          new THREE.MeshStandardMaterial({ color: 0xd93860, roughness: 0.35, metalness: 0.25 })
-        );
-        cart.position.y = 0.65; cart.castShadow = true; cart.receiveShadow = true;
-        g.add(cart);
-
-        var counter = new THREE.Mesh(
-          new THREE.BoxGeometry(1.84, 0.10, 1.02),
-          new THREE.MeshStandardMaterial({ color: 0xe6ecf5, metalness: 0.7, roughness: 0.22 })
-        );
-        counter.position.y = 1.20;
-        g.add(counter);
-
-        var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.35, 8), new THREE.MeshStandardMaterial({ color: 0xd8dce4, metalness: 0.8 }));
-        pole.position.y = 1.35;
-        g.add(pole);
-
-        var umbrella = new THREE.Mesh(
-          new THREE.ConeGeometry(1.35, 0.55, 8),
-          new THREE.MeshStandardMaterial({ color: 0xff7fb6, emissive: 0x6b1840, emissiveIntensity: 0.35, roughness: 0.5 })
-        );
-        umbrella.position.y = 2.62; umbrella.castShadow = true;
-        g.add(umbrella);
-
-        var ring = makeRing(0xff84ba, 1.45);
-        g.add(ring);
+        g.position.set(x, groundY, z); g.rotation.y = rotY; g.userData.__vcProp = true;
+        var cart = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.05, 0.92), new THREE.MeshStandardMaterial({ color: 0xd93860, roughness: 0.35 }));
+        cart.position.y = 0.65; cart.castShadow = true; g.add(cart);
+        var umbrella = new THREE.Mesh(new THREE.ConeGeometry(1.35, 0.55, 8), new THREE.MeshStandardMaterial({ color: 0xff7fb6, emissive: 0x6b1840, emissiveIntensity: 0.35 }));
+        umbrella.position.y = 2.62; g.add(umbrella);
+        var ring = makeRing(0xff84ba, 1.45); g.add(ring);
         worldGroup.add(g);
-
-        interactables.push({
-          type: 'food',
-          label: 'Eat Vice Burger (Full HP)',
-          group: g,
-          ring: ring,
-          radius: 2.8,
-          cooldown: 0
-        });
+        interactables.push({ type: 'food', label: 'Eat Coastal Burger (Full HP)', group: g, ring: ring, radius: 2.8, cooldown: 0 });
       }
 
       function spawnPickup(type, x, z, value) {
         var g = new THREE.Group();
-        g.position.set(x, groundY + 0.85, z);
-        g.userData.__vcProp = true;
-
+        g.position.set(x, groundY + 0.85, z); g.userData.__vcProp = true;
         var color = type === 'health' ? 0xff5a9d : (type === 'armor' ? 0x52e9f2 : 0x63f589);
-        if (type === 'health') {
-          var matH = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.75, roughness: 0.2 });
-          var b1 = new THREE.Mesh(new THREE.SphereGeometry(0.20, 10, 8), matH); b1.position.set(-0.13, 0.12, 0);
-          var b2 = new THREE.Mesh(new THREE.SphereGeometry(0.20, 10, 8), matH); b2.position.set(0.13, 0.12, 0);
-          var tip = new THREE.Mesh(new THREE.ConeGeometry(0.31, 0.42, 8), matH); tip.rotation.x = Math.PI; tip.position.set(0, -0.10, 0);
-          g.add(b1, b2, tip);
-        } else if (type === 'armor') {
-          var matA = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.7, roughness: 0.25, metalness: 0.5 });
-          var vest = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.24), matA);
-          g.add(vest);
-        } else {
-          var matC = new THREE.MeshStandardMaterial({ color: color, emissive: 0x22a84a, emissiveIntensity: 0.75, roughness: 0.3 });
-          var stack = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.24), matC);
-          g.add(stack);
-        }
-
-        var glow = new THREE.Mesh(
-          new THREE.RingGeometry(0.42, 0.62, 18),
-          new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
-        );
-        glow.rotation.x = -Math.PI / 2;
-        glow.position.y = -0.80;
-        g.add(glow);
-
+        var mesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.44, 0.24), new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.75, roughness: 0.2 }));
+        g.add(mesh);
+        var glow = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.62, 18), new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide, transparent: true, opacity: 0.6 }));
+        glow.rotation.x = -Math.PI / 2; glow.position.y = -0.80; g.add(glow);
         worldGroup.add(g);
-        pickups.push({
-          type: type,
-          value: value || (type === 'cash' ? 90 : 50),
-          group: g,
-          baseY: groundY + 0.85,
-          phase: Math.random() * Math.PI * 2,
-          collected: false,
-          respawnTimer: 0
-        });
+        pickups.push({ type: type, value: value || (type === 'cash' ? 90 : 50), group: g, baseY: groundY + 0.85, phase: Math.random() * Math.PI * 2, collected: false, respawnTimer: 0 });
       }
 
       function spawnPhysicsProp(kind, x, z) {
         var g = new THREE.Group();
         var radius = 0.35;
         if (kind === 'trashcan') {
-          var can = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.32, 0.26, 0.84, 12),
-            new THREE.MeshStandardMaterial({ color: 0x6f7c8c, metalness: 0.68, roughness: 0.38 })
-          );
-          can.position.y = 0.42; can.castShadow = true;
-          var lid = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.35, 0.35, 0.08, 12),
-            new THREE.MeshStandardMaterial({ color: 0x4b5563, metalness: 0.7, roughness: 0.35 })
-          );
-          lid.position.y = 0.86;
-          g.add(can, lid);
-          radius = 0.42;
+          var can = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.26, 0.84, 12), new THREE.MeshStandardMaterial({ color: 0x6f7c8c, metalness: 0.68, roughness: 0.38 }));
+          can.position.y = 0.42; can.castShadow = true; g.add(can); radius = 0.42;
         } else if (kind === 'cone') {
-          var base = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.06, 0.44), new THREE.MeshStandardMaterial({ color: 0x1b1e24 }));
-          base.position.y = 0.03;
           var cone = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.66, 10), new THREE.MeshStandardMaterial({ color: 0xff621a, roughness: 0.4 }));
-          cone.position.y = 0.36; cone.castShadow = true;
-          var stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.13, 0.14, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x444444 }));
-          stripe.position.y = 0.40;
-          g.add(base, cone, stripe);
-          radius = 0.32;
+          cone.position.y = 0.33; cone.castShadow = true; g.add(cone); radius = 0.32;
         } else {
-          var ball = new THREE.Mesh(
-            new THREE.SphereGeometry(0.34, 14, 12),
-            new THREE.MeshStandardMaterial({ color: 0xff5ca8, emissive: 0x4a1030, emissiveIntensity: 0.25, roughness: 0.22 })
-          );
-          ball.position.y = 0.34; ball.castShadow = true;
-          var band = new THREE.Mesh(
-            new THREE.TorusGeometry(0.34, 0.045, 8, 18),
-            new THREE.MeshStandardMaterial({ color: 0x4ceef5, roughness: 0.2 })
-          );
-          band.position.y = 0.34;
-          g.add(ball, band);
-          radius = 0.36;
+          var ball = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 12), new THREE.MeshStandardMaterial({ color: 0xff5ca8, roughness: 0.22 }));
+          ball.position.y = 0.34; ball.castShadow = true; g.add(ball); radius = 0.36;
         }
-        g.position.set(x, groundY, z);
-        g.userData.__vcProp = true;
+        g.position.set(x, groundY, z); g.userData.__vcProp = true;
         worldGroup.add(g);
-
-        physicsProps.push({
-          kind: kind,
-          group: g,
-          vel: new THREE.Vector3(),
-          angVel: new THREE.Vector3(),
-          radius: radius,
-          bounciness: kind === 'ball' ? 0.68 : 0.35
-        });
+        physicsProps.push({ kind: kind, group: g, vel: new THREE.Vector3(), angVel: new THREE.Vector3(), radius: radius, bounciness: kind === 'ball' ? 0.68 : 0.35 });
       }
 
       function populateViceCityWorld(origin) {
@@ -1887,7 +2002,6 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         if ((s = pickClearSpot(6.5, 15, 3.6))) createPayphone(s.x, s.z, s.rotY);
         if ((s = pickClearSpot(5.5, 13, 3.8))) createBench(s.x, s.z, s.rotY);
         if ((s = pickClearSpot(8.0, 17, 4.0))) createFoodCart(s.x, s.z, s.rotY);
-
         if ((s = pickClearSpot(5.0, 14, 2.6))) spawnPickup('health', s.x, s.z, 45);
         if ((s = pickClearSpot(7.0, 16, 2.6))) spawnPickup('armor', s.x, s.z, 50);
 
@@ -1907,39 +2021,21 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       }
 
       // -----------------------------------------------------------------------
-      // 5. VICE CITY DIALOGUE, HUMAN ACTIONS, MELEE, EMOTES & PORTRAIT CAM
+      // 7. DIALOGUE, ACTIONS, FACE INSPECTOR ORBIT & EXPRESSIONS
       // -----------------------------------------------------------------------
       var NPC_GREETINGS = [
         'Ocean Drive is electric tonight. Stay sharp out there.',
-        'Love the Vice look - you heading down to Washington Beach?',
-        'Heard the cops are running speed traps two blocks north.',
-        'Nice evening for a cruise. Just keep it off the sidewalk, pal.',
-        'You look like somebody who knows how to handle this city.'
+        'Love the coastal look — heading down toward the keys?',
+        'Heard patrols are running speed traps two blocks north.',
+        'Nice evening for a cruise. Keep it clean out there.'
       ];
       var PARTNER_LINES = [
-        'Stay close - Vice City never plays fair after sunset.',
-        'Ready when you are. Let us grab a fast ride and hit the next marker.',
-        'Look at these neon lights... feels like the whole city is ours tonight.',
-        'Got your back. Just say the word and we move.'
+        'Stay close — Neon Coast never plays fair after sunset.',
+        'Ready when you are. Let us grab a ride and hit the next hustle.',
+        'Look at that skyline... feels like the whole coast is ours tonight.'
       ];
-      var PAYPHONE_TIPS = [
-        'Tip from the docks: Check the side streets for unguarded cash stacks.',
-        'Ocean Beach wire: Fast getaway? Keep a sports car parked facing the avenue.',
-        'Anonymous caller: Nice work out there. Wired a little hustle bonus to your account.',
-        'Malibu informant: Heat rising? Break line-of-sight down an alley to drop wanted stars.'
-      ];
-      var NPC_BUMP_LINES = [
-        'Hey! Watch the suit!',
-        'Whoa - easy there!',
-        'Eyes on the sidewalk, pal!',
-        'Are you crazy?!'
-      ];
-      var NPC_HIT_LINES = [
-        'Hey! Back off!',
-        'Somebody call the cops!',
-        'Whoa, take it easy - keep the cash!',
-        'You picked the wrong street!'
-      ];
+      var NPC_BUMP_LINES = ['Hey! Watch the jacket!', 'Whoa — easy there!', 'Eyes up, pal!'];
+      var NPC_HIT_LINES = ['Back off!', 'Somebody call security!', 'Take the cash and leave me alone!'];
 
       var playerState = {
         activeEntry: jasonEntry || luciaEntry,
@@ -1953,16 +2049,18 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         sittingBench: null,
         handProp: null,
         faceCam: false,
-        faceCamAngle: 0
+        faceCamYaw: 0.15,
+        faceCamPitch: 0.04,
+        faceCamDist: 0.72,
+        draggingFace: false,
+        lastPtrX: 0,
+        lastPtrY: 0
       };
 
       function getActivePlayer(cam) {
         var jVis = jasonMesh && jasonMesh.visible;
         var lVis = luciaMesh && luciaMesh.visible;
-        if (!jVis && !lVis) {
-          playerState.onFoot = false;
-          return null;
-        }
+        if (!jVis && !lVis) { playerState.onFoot = false; return null; }
         playerState.onFoot = true;
         if (jVis && !lVis) return jasonEntry;
         if (lVis && !jVis) return luciaEntry;
@@ -1970,9 +2068,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           var dir = new THREE.Vector3();
           cam.getWorldDirection(dir);
           var focus = cam.position.clone().addScaledVector(dir, 5.5);
-          var dj = jasonMesh.position.distanceToSquared(focus);
-          var dl = luciaMesh.position.distanceToSquared(focus);
-          return dj <= dl ? jasonEntry : luciaEntry;
+          return jasonMesh.position.distanceToSquared(focus) <= luciaMesh.position.distanceToSquared(focus) ? jasonEntry : luciaEntry;
         }
         return jasonEntry || luciaEntry;
       }
@@ -1980,29 +2076,23 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       function setEmotion(entry, emotion, dur) {
         if (!entry) return;
         entry.emotion = emotion;
-        entry.emotionTimer = dur || 2.0;
+        entry.emotionTimer = dur || 2.5;
       }
 
       function attachHandProp(entry, colorHex, kind) {
         clearHandProp();
         if (!entry || !entry.anat || !entry.anat.limbs.rightArm) return;
-        var geom = kind === 'can'
-          ? new THREE.CylinderGeometry(0.045, 0.045, 0.14, 10)
-          : new THREE.BoxGeometry(0.14, 0.09, 0.14);
+        var geom = kind === 'can' ? new THREE.CylinderGeometry(0.045, 0.045, 0.14, 10) : new THREE.BoxGeometry(0.14, 0.09, 0.14);
         var mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.3, roughness: 0.25 }));
         mesh.userData.__vcAdded = true;
         mesh.position.set(0, -0.34, 0.08 * entry.fwd);
         entry.anat.limbs.rightArm.add(mesh);
         playerState.handProp = mesh;
       }
-
       function clearHandProp() {
-        if (playerState.handProp && playerState.handProp.parent) {
-          playerState.handProp.parent.remove(playerState.handProp);
-        }
+        if (playerState.handProp && playerState.handProp.parent) playerState.handProp.parent.remove(playerState.handProp);
         playerState.handProp = null;
       }
-
       function startAction(name, dur, emotion) {
         playerState.action = name;
         playerState.actionTimer = dur;
@@ -2012,26 +2102,17 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       }
 
       function findNearestTarget(pPos) {
-        var best = null;
-        var bestDist = Infinity;
-
+        var best = null, bestDist = Infinity;
         for (var i = 0; i < interactables.length; i++) {
           var item = interactables[i];
           var d = pPos.distanceTo(item.group.position);
-          if (d < item.radius && d < bestDist) {
-            bestDist = d;
-            best = { kind: 'prop', data: item, dist: d };
-          }
+          if (d < item.radius && d < bestDist) { bestDist = d; best = { kind: 'prop', data: item, dist: d }; }
         }
-
         for (var j = 0; j < humanRegistry.length; j++) {
           var h = humanRegistry[j];
           if (h === playerState.activeEntry || !h.group.visible) continue;
           var dh = pPos.distanceTo(h.group.position);
-          if (dh < 2.9 && dh < bestDist) {
-            bestDist = dh;
-            best = { kind: 'human', data: h, dist: dh };
-          }
+          if (dh < 2.9 && dh < bestDist) { bestDist = dh; best = { kind: 'human', data: h, dist: dh }; }
         }
         return best;
       }
@@ -2039,97 +2120,62 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
       function triggerInteract() {
         var active = playerState.activeEntry;
         if (!active || !playerState.onFoot) return;
-
         if (playerState.sittingBench) {
-          playerState.sittingBench = null;
-          playerState.action = null;
-          showToast('STOOD UP', 'cyan');
-          return;
+          playerState.sittingBench = null; playerState.action = null;
+          showToast('STOOD UP', 'cyan'); return;
         }
-
         var target = findNearestTarget(active.group.position);
         if (!target) {
-          startAction('wave', 1.1, 'happy');
-          playSfx('talk');
-          showToast('VICE WAVE', 'cyan');
-          return;
+          startAction('wave', 1.1, 'happy'); playSfx('talk'); showToast('WAVE', 'cyan'); return;
         }
-
         if (target.kind === 'human') {
           var npc = target.data;
           var toNpc = Math.atan2(npc.group.position.x - active.group.position.x, npc.group.position.z - active.group.position.z);
           active.group.rotation.y = active.fwd > 0 ? toNpc : toNpc + Math.PI;
           var toPlayer = Math.atan2(active.group.position.x - npc.group.position.x, active.group.position.z - npc.group.position.z);
           npc.group.rotation.y = npc.fwd > 0 ? toPlayer : toPlayer + Math.PI;
-
-          startAction('wave', 1.35, 'happy');
-          setEmotion(npc, 'happy', 2.8);
-          active.talkTimer = 1.6;
-          npc.talkTimer = 2.6;
-          playSfx('talk');
-
+          startAction('wave', 1.35, 'happy'); setEmotion(npc, 'happy', 2.8);
+          active.talkTimer = 1.6; npc.talkTimer = 2.6; playSfx('talk');
           var isPartner = (npc === jasonEntry || npc === luciaEntry);
           var pool = isPartner ? PARTNER_LINES : NPC_GREETINGS;
-          var line = pool[Math.floor(Math.random() * pool.length)];
-          showSpeech(npc.name, line, 3.6);
+          showSpeech(npc.name, pool[Math.floor(Math.random() * pool.length)], 3.6);
           return;
         }
-
         var prop = target.data;
         if (prop.type === 'atm') {
-          if (prop.cooldown > 0) {
-            showToast('ATM COOLDOWN (' + Math.ceil(prop.cooldown) + 's)', 'pink');
-            return;
-          }
+          if (prop.cooldown > 0) { showToast('ATM COOLDOWN (' + Math.ceil(prop.cooldown) + 's)', 'pink'); return; }
           prop.cooldown = 25;
           if (prop.led) prop.led.material.color.setHex(0xffb84d);
-          startAction('atm', 1.3, 'happy');
-          playSfx('cash');
-          adjustStats({ cash: 250 });
-          showToast('+250 VICE BANK ATM', 'gold');
-          showSpeech('Vice Bank ATM', 'Cash withdrawal approved. Have a Vice day!', 2.6);
+          startAction('atm', 1.3, 'happy'); playSfx('cash'); adjustStats({ cash: 250 });
+          showToast('+250 BANK ATM', 'gold');
+          showSpeech('Coast Bank ATM', 'Cash withdrawal approved.', 2.4);
         } else if (prop.type === 'vending') {
-          if (prop.cooldown > 0) {
-            showToast('DISPENSER COOLING...', 'pink');
-            return;
-          }
+          if (prop.cooldown > 0) { showToast('DISPENSER COOLING...', 'pink'); return; }
           prop.cooldown = 5;
-          startAction('drink', 1.6, 'happy');
-          attachHandProp(active, 0x4df57a, 'can');
-          playSfx('soda');
-          adjustStats({ cash: -5, hp: 25, stamina: 40 });
+          startAction('drink', 1.6, 'happy'); attachHandProp(active, 0x4df57a, 'can');
+          playSfx('soda'); adjustStats({ cash: -5, hp: 25, stamina: 40 });
           showToast('SPRUNK! +25 HP | +40 STAMINA', 'cyan');
         } else if (prop.type === 'payphone') {
-          if (prop.cooldown > 0) {
-            showToast('NO NEW CALLS YET', 'cyan');
-            return;
+          if (prop.cooldown > 0) { showToast('NO NEW CONTRACTS YET', 'cyan'); return; }
+          prop.cooldown = 20;
+          startAction('phone', 2.2, 'focused'); active.talkTimer = 1.9; playSfx('phone');
+          if (!hustleState.active) {
+            startHustleContract(active.group.position);
+            showSpeech('Fixer Call', 'Get to the glowing golden beacon before time runs out!', 4.2);
+          } else {
+            adjustStats({ cash: 150 });
+            showSpeech('Fixer Call', 'Keep moving to the active beacon — wired $150 advance.', 3.4);
           }
-          prop.cooldown = 30;
-          startAction('phone', 2.4, 'focused');
-          active.talkTimer = 2.1;
-          playSfx('phone');
-          adjustStats({ cash: 200 });
-          var tip = PAYPHONE_TIPS[Math.floor(Math.random() * PAYPHONE_TIPS.length)];
-          showSpeech('Vice Payphone', tip, 4.4);
-          showToast('+200 STREET HUSTLE', 'gold');
         } else if (prop.type === 'bench') {
-          playerState.sittingBench = prop;
-          playerState.action = 'sit';
-          playerState.actionTimer = 9999;
+          playerState.sittingBench = prop; playerState.action = 'sit'; playerState.actionTimer = 9999;
           setEmotion(active, 'happy', 3.0);
-          showToast('RELAXING - REGENERATING HP', 'cyan');
-          showSpeech(active.name, 'Catching the Ocean Drive breeze... (Press X or move to stand)', 2.8);
+          showToast('RELAXING — REGENERATING HP', 'cyan');
         } else if (prop.type === 'food') {
-          if (prop.cooldown > 0) {
-            showToast('GRILL HEATING UP...', 'pink');
-            return;
-          }
+          if (prop.cooldown > 0) { showToast('GRILL HEATING UP...', 'pink'); return; }
           prop.cooldown = 10;
-          startAction('eat', 1.7, 'happy');
-          attachHandProp(active, 0xf2a24b, 'burger');
-          playSfx('eat');
-          adjustStats({ cash: -10, hp: 100, stamina: 50 });
-          showToast('VICE BURGER - FULL HEALTH!', 'pink');
+          startAction('eat', 1.7, 'happy'); attachHandProp(active, 0xf2a24b, 'burger');
+          playSfx('eat'); adjustStats({ cash: -10, hp: 100, stamina: 50 });
+          showToast('COASTAL BURGER — FULL HEALTH!', 'pink');
         }
       }
 
@@ -2137,14 +2183,12 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var active = playerState.activeEntry;
         if (!active || !playerState.onFoot) return;
         if (playerState.sittingBench) playerState.sittingBench = null;
-
         if (playerState.comboWindow > 0) playerState.comboStep = (playerState.comboStep + 1) % 3;
         else playerState.comboStep = 0;
         playerState.comboWindow = 0.95;
 
         var moveName = playerState.comboStep === 0 ? 'punch1' : (playerState.comboStep === 1 ? 'punch2' : 'kick');
-        startAction(moveName, 0.42, 'angry');
-        playSfx('punch');
+        startAction(moveName, 0.42, 'angry'); playSfx('punch');
 
         var pPos = active.group.position;
         var fwdDir = new THREE.Vector3(Math.sin(active.group.rotation.y), 0, Math.cos(active.group.rotation.y)).multiplyScalar(active.fwd);
@@ -2153,31 +2197,23 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         for (var i = 0; i < humanRegistry.length; i++) {
           var npc = humanRegistry[i];
           if (npc === active || !npc.group.visible || npc.hitCooldown > 0) continue;
-          var diff = npc.group.position.clone().sub(pPos);
-          diff.y = 0;
+          var diff = npc.group.position.clone().sub(pPos); diff.y = 0;
           var dist = diff.length();
           if (dist < 2.45) {
-            hitSomething = true;
-            npc.hitCooldown = 0.55;
-            npc.stumbleTimer = 0.85;
+            hitSomething = true; npc.hitCooldown = 0.55; npc.stumbleTimer = 0.85;
             var push = dist > 0.05 ? diff.normalize() : fwdDir.clone();
             npc.knockVel.copy(push.multiplyScalar(moveName === 'kick' ? 8.5 : 5.5));
-            setEmotion(npc, 'surprised', 2.6);
-            npc.talkTimer = 1.6;
-            playSfx('hit');
+            setEmotion(npc, 'surprised', 2.6); npc.talkTimer = 1.6; playSfx('hit');
+            addHeat(1);
             showSpeech(npc.name, NPC_HIT_LINES[Math.floor(Math.random() * NPC_HIT_LINES.length)], 2.5);
-            if (Math.random() < 0.55 && npc !== jasonEntry && npc !== luciaEntry) {
-              var cashAmt = 50 + Math.floor(Math.random() * 100);
-              spawnPickup('cash', npc.group.position.x + (Math.random() - 0.5), npc.group.position.z + (Math.random() - 0.5), cashAmt);
-              showToast('CASH DROPPED!', 'gold');
+            if (Math.random() < 0.60 && npc !== jasonEntry && npc !== luciaEntry) {
+              spawnPickup('cash', npc.group.position.x + (Math.random() - 0.5), npc.group.position.z + (Math.random() - 0.5), 60 + Math.floor(Math.random() * 100));
             }
           }
         }
-
         for (var j = 0; j < physicsProps.length; j++) {
           var pp = physicsProps[j];
-          var dProp = pp.group.position.clone().sub(pPos);
-          dProp.y = 0;
+          var dProp = pp.group.position.clone().sub(pPos); dProp.y = 0;
           if (dProp.length() < 2.6) {
             hitSomething = true;
             var dirP = dProp.length() > 0.05 ? dProp.normalize() : fwdDir.clone();
@@ -2186,24 +2222,14 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             playSfx('clatter');
           }
         }
-
         for (var v = 0; v < interactables.length; v++) {
           var it = interactables[v];
           if (it.type === 'vending' && pPos.distanceTo(it.group.position) < 2.5) {
-            hitSomething = true;
-            it.shakeTimer = 0.45;
-            playSfx('clatter');
-            if (it.cooldown <= 0) {
-              it.cooldown = 8;
-              adjustStats({ hp: 15, stamina: 20 });
-              showToast('FREE SPRUNK SHAKEN LOOSE! +15 HP', 'cyan');
-            }
+            hitSomething = true; it.shakeTimer = 0.45; playSfx('clatter');
+            if (it.cooldown <= 0) { it.cooldown = 8; adjustStats({ hp: 15, stamina: 20 }); showToast('FREE SPRUNK! +15 HP', 'cyan'); }
           }
         }
-
-        if (hitSomething) {
-          showToast(moveName === 'kick' ? 'ROUNDHOUSE KICK!' : (moveName === 'punch2' ? 'RIGHT CROSS!' : 'LEFT JAB!'), 'pink');
-        }
+        if (hitSomething) showToast(moveName === 'kick' ? 'ROUNDHOUSE KICK!' : (moveName === 'punch2' ? 'RIGHT CROSS!' : 'LEFT JAB!'), 'pink');
       }
 
       function triggerEmote() {
@@ -2212,14 +2238,12 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         var emotes = [
           { id: 'wave', label: 'WAVE HELLO', dur: 1.5, emo: 'happy' },
           { id: 'watch', label: 'CHECK WATCH', dur: 1.8, emo: 'focused' },
-          { id: 'celebrate', label: 'VICE CELEBRATION', dur: 1.9, emo: 'happy' },
+          { id: 'celebrate', label: 'COAST CELEBRATION', dur: 1.9, emo: 'happy' },
           { id: 'flex', label: 'STREET STANCE', dur: 1.6, emo: 'angry' }
         ];
         var em = emotes[playerState.emoteIdx % emotes.length];
         playerState.emoteIdx++;
-        startAction(em.id, em.dur, em.emo);
-        playSfx('talk');
-        showToast(em.label, 'cyan');
+        startAction(em.id, em.dur, em.emo); playSfx('talk'); showToast(em.label, 'cyan');
       }
 
       function toggleShades() {
@@ -2227,16 +2251,40 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         if (!active || !active.shadesRig) return;
         active.shadesRig.visible = !active.shadesRig.visible;
         playSfx('shades');
-        showToast(active.shadesRig.visible ? 'VICE AVIATORS ON' : 'VICE AVIATORS OFF', 'gold');
+        showToast(active.shadesRig.visible ? 'AVIATOR SHADES ON' : 'AVIATOR SHADES OFF', 'gold');
       }
 
       function toggleFaceCam() {
         if (!playerState.onFoot) return;
         playerState.faceCam = !playerState.faceCam;
-        playerState.faceCamAngle = 0;
+        playerState.faceCamYaw = 0.14;
+        playerState.faceCamPitch = 0.04;
+        playerState.faceCamDist = 0.70;
+        if (elFaceBar) elFaceBar.classList.toggle('active', playerState.faceCam);
         playSfx('cam');
-        showToast(playerState.faceCam ? 'PORTRAIT FACE CAM (PRESS U TO EXIT)' : 'GAMEPLAY CAMERA', 'cyan');
+        showToast(playerState.faceCam ? 'FACE INSPECTOR ON' : 'GAMEPLAY CAMERA', 'cyan');
       }
+
+      window.addEventListener('pointerdown', function (e) {
+        if (!playerState.faceCam) return;
+        playerState.draggingFace = true;
+        playerState.lastPtrX = e.clientX;
+        playerState.lastPtrY = e.clientY;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!playerState.faceCam || !playerState.draggingFace) return;
+        var dx = e.clientX - playerState.lastPtrX;
+        var dy = e.clientY - playerState.lastPtrY;
+        playerState.lastPtrX = e.clientX;
+        playerState.lastPtrY = e.clientY;
+        playerState.faceCamYaw -= dx * 0.008;
+        playerState.faceCamPitch = clamp(playerState.faceCamPitch + dy * 0.006, -0.45, 0.55);
+      });
+      window.addEventListener('pointerup', function () { playerState.draggingFace = false; });
+      window.addEventListener('wheel', function (e) {
+        if (!playerState.faceCam) return;
+        playerState.faceCamDist = clamp(playerState.faceCamDist + e.deltaY * 0.0007, 0.42, 1.35);
+      }, { passive: true });
 
       window.addEventListener('keydown', function (e) {
         if (e.repeat) return;
@@ -2248,34 +2296,54 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         else if (k === 'z') triggerEmote();
         else if (k === 'b') toggleShades();
         else if (k === 'u') toggleFaceCam();
-        else if (playerState.sittingBench && (k === 'w' || k === 'a' || k === 's' || k === 'd' || k === 'f' || k === 'e' || k === 'g' || k === ' ' || k.indexOf('arrow') === 0)) {
-          playerState.sittingBench = null;
-          playerState.action = null;
+        else if (k === 't') cycleSkyPreset();
+        else if (k === 'm') toggleRadio();
+        else if (playerState.faceCam && (k === '1' || k === '2' || k === '3' || k === '4')) {
+          var mapEmo = { '1': 'neutral', '2': 'happy', '3': 'angry', '4': 'surprised' };
+          setEmotion(playerState.activeEntry, mapEmo[k], 6.0);
+          showToast('EXPRESSION: ' + mapEmo[k].toUpperCase(), 'pink');
+        } else if (playerState.sittingBench && (k === 'w' || k === 'a' || k === 's' || k === 'd' || k === 'f' || k === 'e' || k === 'g' || k === ' ' || k.indexOf('arrow') === 0)) {
+          playerState.sittingBench = null; playerState.action = null;
         }
       });
 
       // -----------------------------------------------------------------------
-      // 6. PER-FRAME ANIMATION LOOP (Faces, Blinking, Portrait Cam, Interactions)
+      // 8. PER-FRAME ANIMATION LOOP (3D Eye Gaze, Eyelid Blink, Rain, Hustles)
       // -----------------------------------------------------------------------
-      function updateFaceAnimation(entry, dt, nowSec) {
+      function updateFaceAnimation(entry, dt, nowSec, activePlayer) {
         entry.blinkTimer -= dt;
         if (entry.blinkTimer <= 0) {
           entry.blinkState = 1.0;
-          entry.blinkTimer = 2.4 + Math.random() * 3.8;
+          entry.blinkTimer = 2.2 + Math.random() * 3.8;
         }
-        if (entry.blinkState > 0) {
-          entry.blinkState = Math.max(0, entry.blinkState - dt * 6.8);
-        }
+        if (entry.blinkState > 0) entry.blinkState = Math.max(0, entry.blinkState - dt * 7.2);
         var blinkAmt = Math.sin(entry.blinkState * Math.PI);
-        for (var i = 0; i < entry.lids.length; i++) {
-          var l = entry.lids[i];
-          if (blinkAmt > 0.05) {
-            l.mesh.visible = true;
-            l.mesh.scale.y = blinkAmt * 1.1;
-            l.mesh.position.y = l.baseY - blinkAmt * 0.045;
-          } else {
-            l.mesh.visible = false;
-          }
+
+        var emoLidOffset = 0;
+        if (entry.emotion === 'angry') emoLidOffset = 0.16;
+        else if (entry.emotion === 'happy') emoLidOffset = 0.08;
+        else if (entry.emotion === 'surprised') emoLidOffset = -0.18;
+
+        for (var i = 0; i < entry.upperLids.length; i++) {
+          entry.upperLids[i].rotation.x = -0.38 + emoLidOffset + blinkAmt * 0.90;
+        }
+
+        entry.saccadeTimer -= dt;
+        if (entry.saccadeTimer <= 0) {
+          entry.saccadeTimer = 0.7 + Math.random() * 1.9;
+          entry.gazeTargetX = (Math.random() - 0.5) * 0.16;
+          entry.gazeTargetY = (Math.random() - 0.5) * 0.08;
+        }
+        var targetYaw = entry.gazeTargetX;
+        var targetPitch = entry.gazeTargetY;
+        if (playerState.faceCam && entry === activePlayer) {
+          targetYaw = clamp(Math.sin(playerState.faceCamYaw) * 0.28, -0.28, 0.28);
+          targetPitch = clamp(-playerState.faceCamPitch * 0.35, -0.16, 0.16);
+        }
+        for (var eIdx = 0; eIdx < entry.eyePivots.length; eIdx++) {
+          var ep = entry.eyePivots[eIdx];
+          ep.rotation.y += (targetYaw - ep.rotation.y) * Math.min(1, dt * 10);
+          ep.rotation.x += (targetPitch - ep.rotation.x) * Math.min(1, dt * 10);
         }
 
         if (entry.emotionTimer > 0) {
@@ -2287,9 +2355,8 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
           entry.talkTimer -= dt;
           mouthOpen = 0.35 + 0.65 * Math.abs(Math.sin(nowSec * 15 + entry.blinkTimer));
         } else if (entry.emotion === 'surprised') {
-          mouthOpen = 0.60;
+          mouthOpen = 0.55;
         }
-
         if (mouthOpen > 0.05) {
           entry.mouthOpenMesh.visible = true;
           entry.mouthOpenMesh.scale.y = 0.15 + mouthOpen * 0.50;
@@ -2298,7 +2365,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         }
 
         var nod = entry.talkTimer > 0 ? Math.sin(nowSec * 7.5) * 0.04 : Math.sin(nowSec * 1.4 + entry.blinkTimer) * 0.014;
-        var turn = entry.emotion === 'angry' ? 0 : Math.sin(nowSec * 0.7 + entry.blinkTimer) * 0.032;
+        var turn = entry.emotion === 'angry' ? 0 : Math.sin(nowSec * 0.7 + entry.blinkTimer) * 0.030;
         entry.headRoot.rotation.x = nod;
         entry.headRoot.rotation.y = (entry.fwd < 0 ? Math.PI : 0) + turn;
       }
@@ -2325,37 +2392,28 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
 
         playerState.actionTimer -= dt;
         if (playerState.actionTimer <= 0) {
-          playerState.action = null;
-          clearHandProp();
-          return;
+          playerState.action = null; clearHandProp(); return;
         }
-
         var t = 1 - (playerState.actionTimer / Math.max(0.05, playerState.actionDur));
         var arc = Math.sin(t * Math.PI);
 
         if (playerState.action === 'punch1' && limbs.leftArm) {
-          limbs.leftArm.rotation.x = -1.65 * arc * f;
-          limbs.leftArm.rotation.z = 0.25 * arc;
+          limbs.leftArm.rotation.x = -1.65 * arc * f; limbs.leftArm.rotation.z = 0.25 * arc;
         } else if (playerState.action === 'punch2' && limbs.rightArm) {
-          limbs.rightArm.rotation.x = -1.75 * arc * f;
-          limbs.rightArm.rotation.z = -0.35 * arc;
+          limbs.rightArm.rotation.x = -1.75 * arc * f; limbs.rightArm.rotation.z = -0.35 * arc;
         } else if (playerState.action === 'kick' && limbs.rightLeg) {
           limbs.rightLeg.rotation.x = -1.45 * arc * f;
           if (limbs.leftArm) limbs.leftArm.rotation.x = 0.55 * arc * f;
         } else if (playerState.action === 'wave' && limbs.rightArm) {
-          limbs.rightArm.rotation.x = -2.45 * f;
-          limbs.rightArm.rotation.z = -0.35 + Math.sin(nowSec * 14) * 0.32;
+          limbs.rightArm.rotation.x = -2.45 * f; limbs.rightArm.rotation.z = -0.35 + Math.sin(nowSec * 14) * 0.32;
         } else if ((playerState.action === 'drink' || playerState.action === 'eat') && limbs.rightArm) {
-          limbs.rightArm.rotation.x = (-1.95 - Math.sin(nowSec * 8) * 0.15) * f;
-          limbs.rightArm.rotation.z = 0.25;
+          limbs.rightArm.rotation.x = (-1.95 - Math.sin(nowSec * 8) * 0.15) * f; limbs.rightArm.rotation.z = 0.25;
         } else if (playerState.action === 'phone' && limbs.rightArm) {
-          limbs.rightArm.rotation.x = -2.25 * f;
-          limbs.rightArm.rotation.z = 0.45;
+          limbs.rightArm.rotation.x = -2.25 * f; limbs.rightArm.rotation.z = 0.45;
         } else if (playerState.action === 'atm' && limbs.rightArm) {
           limbs.rightArm.rotation.x = (-1.15 + Math.sin(nowSec * 18) * 0.14) * f;
         } else if (playerState.action === 'watch' && limbs.leftArm) {
-          limbs.leftArm.rotation.x = -1.35 * f;
-          limbs.leftArm.rotation.z = -0.45;
+          limbs.leftArm.rotation.x = -1.35 * f; limbs.leftArm.rotation.z = -0.45;
         } else if (playerState.action === 'celebrate') {
           if (limbs.leftArm) { limbs.leftArm.rotation.x = -2.85 * f; limbs.leftArm.rotation.z = 0.28 + Math.sin(nowSec * 12) * 0.18; }
           if (limbs.rightArm) { limbs.rightArm.rotation.x = -2.85 * f; limbs.rightArm.rotation.z = -0.28 - Math.sin(nowSec * 12) * 0.18; }
@@ -2365,10 +2423,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         }
       }
 
-      var lastTime = performance.now();
-      var scanTimer = 0.5;
-      var loggedErr = false;
-
+      var lastTime = performance.now(), scanTimer = 0.5, loggedErr = false;
       var _origRender = R.render.bind(R);
       R.render = function (sc, cam) {
         var savedPos = null, savedQuat = null;
@@ -2393,11 +2448,58 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             populateViceCityWorld(active.group.position);
           }
 
-          scanTimer -= dt;
-          if (scanTimer <= 0) {
-            scanTimer = 1.6;
-            scanForNewHumans();
+          if (rainPoints.visible && cam) {
+            var arr = rainPoints.geometry.attributes.position.array;
+            for (var r = 0; r < rainCount; r++) {
+              arr[r * 3 + 1] -= dt * 22;
+              if (arr[r * 3 + 1] < 0) {
+                arr[r * 3] = cam.position.x + (Math.random() - 0.5) * 44;
+                arr[r * 3 + 1] = 22;
+                arr[r * 3 + 2] = cam.position.z + (Math.random() - 0.5) * 44;
+              }
+            }
+            rainPoints.geometry.attributes.position.needsUpdate = true;
           }
+
+          if (hustleState.active) {
+            hustleState.timer -= dt;
+            var checkPos = active ? active.group.position : (cam ? cam.position : null);
+            var distH = checkPos ? Math.hypot(checkPos.x - hustleState.target.x, checkPos.z - hustleState.target.z) : 99;
+            elHustlePill.textContent = hustleState.title + ' · ' + Math.round(distH) + 'm · ' + Math.ceil(hustleState.timer) + 's';
+            if (hustleState.beacon) hustleState.beacon.rotation.y += dt * 1.6;
+            if (distH < 3.2) {
+              hustleState.active = false;
+              if (hustleState.beacon) hustleState.beacon.visible = false;
+              elHustlePill.classList.remove('active');
+              adjustStats({ cash: hustleState.reward });
+              playSfx('cash');
+              showToast('HUSTLE COMPLETE! +' + hustleState.reward, 'gold');
+            } else if (hustleState.timer <= 0) {
+              hustleState.active = false;
+              if (hustleState.beacon) hustleState.beacon.visible = false;
+              elHustlePill.classList.remove('active');
+              showToast('HUSTLE EXPIRED', 'pink');
+            }
+          }
+
+          if (heatState.stars > 0) {
+            heatState.coolTimer -= dt;
+            if (heatState.coolTimer <= 0) {
+              heatState.stars--;
+              heatState.coolTimer = 12;
+            }
+            if (heatState.stars > 0) {
+              var starsStr = '';
+              for (var st = 0; st < heatState.stars; st++) starsStr += '★';
+              elHeatPill.textContent = 'HEAT ' + starsStr;
+              elHeatPill.classList.add('active');
+            } else {
+              elHeatPill.classList.remove('active');
+            }
+          }
+
+          scanTimer -= dt;
+          if (scanTimer <= 0) { scanTimer = 1.6; scanForNewHumans(); }
 
           for (var i = 0; i < interactables.length; i++) {
             var it = interactables[i];
@@ -2425,34 +2527,18 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             if (pk.collected) {
               if (pk.type !== 'cash') {
                 pk.respawnTimer -= dt;
-                if (pk.respawnTimer <= 0) {
-                  pk.collected = false;
-                  pk.group.visible = true;
-                }
+                if (pk.respawnTimer <= 0) { pk.collected = false; pk.group.visible = true; }
               }
               continue;
             }
             pk.group.rotation.y += dt * 2.2;
             pk.group.position.y = pk.baseY + Math.sin(nowSec * 3.0 + pk.phase) * 0.14;
-
-            if (active && playerState.onFoot) {
-              var dPk = active.group.position.distanceTo(pk.group.position);
-              if (dPk < 1.65) {
-                pk.collected = true;
-                pk.group.visible = false;
-                pk.respawnTimer = 28;
-                playSfx(pk.type === 'cash' ? 'cash' : 'pickup');
-                if (pk.type === 'health') {
-                  adjustStats({ hp: pk.value });
-                  showToast('+' + pk.value + ' HEALTH PICKUP', 'pink');
-                } else if (pk.type === 'armor') {
-                  adjustStats({ hp: 35, stamina: 100 });
-                  showToast('VICE ARMOR | MAX STAMINA', 'cyan');
-                } else {
-                  adjustStats({ cash: pk.value });
-                  showToast('+' + pk.value + ' CASH', 'gold');
-                }
-              }
+            if (active && playerState.onFoot && active.group.position.distanceTo(pk.group.position) < 1.65) {
+              pk.collected = true; pk.group.visible = false; pk.respawnTimer = 28;
+              playSfx(pk.type === 'cash' ? 'cash' : 'pickup');
+              if (pk.type === 'health') { adjustStats({ hp: pk.value }); showToast('+' + pk.value + ' HEALTH', 'pink'); }
+              else if (pk.type === 'armor') { adjustStats({ hp: 35, stamina: 100 }); showToast('COAST ARMOR | MAX STAMINA', 'cyan'); }
+              else { adjustStats({ cash: pk.value }); showToast('+' + pk.value + ' CASH', 'gold'); }
             }
           }
 
@@ -2461,11 +2547,9 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             if (active && playerState.onFoot) {
               var dx = pr.group.position.x - active.group.position.x;
               var dz = pr.group.position.z - active.group.position.z;
-              var distSq = dx * dx + dz * dz;
-              var minD = pr.radius + 0.55;
+              var distSq = dx * dx + dz * dz, minD = pr.radius + 0.55;
               if (distSq < minD * minD && distSq > 0.0001) {
-                var dLen = Math.sqrt(distSq);
-                var nx = dx / dLen, nz = dz / dLen;
+                var dLen = Math.sqrt(distSq), nx = dx / dLen, nz = dz / dLen;
                 pr.vel.x += nx * (pr.kind === 'ball' ? 6.5 : 4.2);
                 pr.vel.z += nz * (pr.kind === 'ball' ? 6.5 : 4.2);
                 pr.vel.y = Math.max(pr.vel.y, pr.kind === 'ball' ? 3.2 : 1.6);
@@ -2476,16 +2560,11 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             if (pr.vel.lengthSq() > 0.002 || pr.group.position.y > groundY + 0.01) {
               pr.vel.y -= 15.5 * dt;
               pr.group.position.addScaledVector(pr.vel, dt);
-              pr.group.rotation.x += pr.angVel.x * dt;
-              pr.group.rotation.y += pr.angVel.y * dt;
-              pr.group.rotation.z += pr.angVel.z * dt;
+              pr.group.rotation.x += pr.angVel.x * dt; pr.group.rotation.y += pr.angVel.y * dt; pr.group.rotation.z += pr.angVel.z * dt;
               if (pr.group.position.y < groundY) {
                 pr.group.position.y = groundY;
-                if (Math.abs(pr.vel.y) > 1.2) pr.vel.y = -pr.vel.y * pr.bounciness;
-                else pr.vel.y = 0;
-                pr.vel.x *= Math.pow(0.18, dt);
-                pr.vel.z *= Math.pow(0.18, dt);
-                pr.angVel.multiplyScalar(Math.pow(0.12, dt));
+                if (Math.abs(pr.vel.y) > 1.2) pr.vel.y = -pr.vel.y * pr.bounciness; else pr.vel.y = 0;
+                pr.vel.x *= Math.pow(0.18, dt); pr.vel.z *= Math.pow(0.18, dt); pr.angVel.multiplyScalar(Math.pow(0.12, dt));
               }
             }
           }
@@ -2495,13 +2574,11 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             if (!hum.group || !hum.group.parent) continue;
             if (hum.hitCooldown > 0) hum.hitCooldown -= dt;
             if (hum.bumpCooldown > 0) hum.bumpCooldown -= dt;
-
             if (hum.stumbleTimer > 0) {
               hum.stumbleTimer -= dt;
               hum.group.position.addScaledVector(hum.knockVel, dt);
               hum.knockVel.multiplyScalar(Math.pow(0.05, dt));
             }
-
             if (active && playerState.onFoot && hum !== active && hum.group.visible && hum.bumpCooldown <= 0 && hum.stumbleTimer <= 0) {
               var bdx = hum.group.position.x - active.group.position.x;
               var bdz = hum.group.position.z - active.group.position.z;
@@ -2511,21 +2588,15 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
                 var bLen = Math.sqrt(bd2);
                 hum.knockVel.set((bdx / bLen) * 3.0, 0, (bdz / bLen) * 3.0);
                 hum.stumbleTimer = 0.35;
-                setEmotion(hum, 'surprised', 1.8);
-                hum.talkTimer = 1.3;
-                playSfx('talk');
+                setEmotion(hum, 'surprised', 1.8); hum.talkTimer = 1.3; playSfx('talk');
                 showSpeech(hum.name, NPC_BUMP_LINES[Math.floor(Math.random() * NPC_BUMP_LINES.length)], 2.2);
               }
             }
-
-            updateFaceAnimation(hum, dt, nowSec);
+            updateFaceAnimation(hum, dt, nowSec, active);
           }
 
           if (active && playerState.onFoot) {
             applyPlayerActionPose(active, dt, nowSec);
-          }
-
-          if (active && playerState.onFoot) {
             elStrip.classList.remove('hidden');
             if (playerState.sittingBench) {
               elPrompt.innerHTML = '<kbd>X</kbd> Stand Up from Bench';
@@ -2533,45 +2604,49 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
             } else {
               var near = findNearestTarget(active.group.position);
               if (near) {
-                var txt = near.kind === 'human'
-                  ? 'Talk to ' + near.data.name
-                  : near.data.label;
-                elPrompt.innerHTML = '<kbd>X</kbd> ' + txt;
+                elPrompt.innerHTML = '<kbd>X</kbd> ' + (near.kind === 'human' ? 'Talk to ' + near.data.name : near.data.label);
                 elPrompt.classList.add('show');
               } else {
                 elPrompt.classList.remove('show');
               }
             }
           } else {
-            playerState.faceCam = false;
+            if (playerState.faceCam) {
+              playerState.faceCam = false;
+              if (elFaceBar) elFaceBar.classList.remove('active');
+            }
             elStrip.classList.add('hidden');
             elPrompt.classList.remove('show');
           }
 
-          // Close-Up Portrait Face Cam (toggle with U)
+          if (active) {
+            var hw = new THREE.Vector3();
+            active.headRoot.getWorldPosition(hw);
+            var fYaw = active.group.rotation.y + (active.fwd < 0 ? Math.PI : 0);
+            faceFillLight.position.set(hw.x + Math.sin(fYaw + 0.5) * 1.4, hw.y + 0.45, hw.z + Math.cos(fYaw + 0.5) * 1.4);
+            faceFillLight.intensity = playerState.faceCam ? 1.15 : 0.45;
+          }
+
           if (playerState.faceCam && active && cam) {
             savedPos = cam.position.clone();
             savedQuat = cam.quaternion.clone();
-            playerState.faceCamAngle += dt * 0.35;
             var headWorld = new THREE.Vector3();
             active.headRoot.getWorldPosition(headWorld);
-            var faceYaw = active.group.rotation.y + (active.fwd < 0 ? Math.PI : 0) + Math.sin(playerState.faceCamAngle) * 0.42;
+            var faceYaw = active.group.rotation.y + (active.fwd < 0 ? Math.PI : 0) + playerState.faceCamYaw;
+            var dist = playerState.faceCamDist;
+            var cosP = Math.cos(playerState.faceCamPitch);
             cam.position.set(
-              headWorld.x + Math.sin(faceYaw) * 0.72,
-              headWorld.y + 0.03,
-              headWorld.z + Math.cos(faceYaw) * 0.72
+              headWorld.x + Math.sin(faceYaw) * cosP * dist,
+              headWorld.y + Math.sin(playerState.faceCamPitch) * dist,
+              headWorld.z + Math.cos(faceYaw) * cosP * dist
             );
-            cam.lookAt(headWorld.x, headWorld.y - 0.01, headWorld.z);
+            cam.lookAt(headWorld.x, headWorld.y - 0.015, headWorld.z);
           }
         } catch (err) {
-          if (!loggedErr) {
-            loggedErr = true;
-            console.warn('VC enhancement warning:', err);
-          }
+          if (!loggedErr) { loggedErr = true; console.warn('Neon Coast enhancement warning:', err); }
         }
 
         var res = _origRender.apply(this, arguments);
-
         if (savedPos && cam) {
           cam.position.copy(savedPos);
           cam.quaternion.copy(savedQuat);
@@ -2602,7 +2677,7 @@ body:before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;back
         html=html.replace('</head>',()=>diagnostics+'\n</head>');
         html=html.replace('</style>',()=>polish+'\n</style>');
 
-        const visualTune=`\n/* Enhanced natural-light/material response; keep gameplay intact. */\nR.toneMappingExposure=1.10;\nhemi.color.setHex(0xffe6db);hemi.groundColor.setHex(0x463f48);hemi.intensity=.98;\nsun.color.setHex(0xffe6cc);sun.intensity=1.95;sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;\nscene.fog.color.setHex(0xc78d91);scene.fog.density=.0028;\nfor(const material of skinCache.values()){material.roughness=.58;material.metalness=0;material.envMapIntensity=.22;material.needsUpdate=true}\n`;
+        const visualTune=`\nR.toneMappingExposure=1.12;\nhemi.color.setHex(0xffe6db);hemi.groundColor.setHex(0x463f48);hemi.intensity=1.02;\nsun.color.setHex(0xffd7b0);sun.intensity=2.05;sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;\nscene.fog.color.setHex(0xc78d91);scene.fog.density=.0026;\nfor(const material of skinCache.values()){material.roughness=.56;material.metalness=0;material.envMapIntensity=.30;material.needsUpdate=true}\n`;
         const enhancementScript='\n;('+vcEnhancementModule.toString()+')();\n';
 
         const sceneReady='scene.add(jasonMesh,luciaMesh);';
