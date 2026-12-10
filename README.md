@@ -43,8 +43,12 @@ The game includes a procedural anatomical character and PBR graphics pipeline fe
 ```bash
 python3 -m pip install -r requirements.txt
 python3 gta_agent.py
+```
 
-Disclaimer
+## Disclaimer
 
 Neon Coast is an independently developed inspired sandbox and is not affiliated
 with, endorsed by, or a copy of any commercial game or franchise.
+
+## Downloads
+The existing v1.0.0 release uses older ViceCity filenames and predates the current Neon Coast source. Use the source instructions above for the current code; a refreshed packaged release is pending verification.
